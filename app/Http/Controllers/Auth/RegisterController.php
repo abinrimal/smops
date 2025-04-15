@@ -8,6 +8,9 @@ use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
+use App\Events\UserRegistered;
+
+
 class RegisterController extends Controller
 {
     /*
@@ -68,5 +71,9 @@ class RegisterController extends Controller
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
         ]);
+        dd($data);
+        die();
+        // Fire the event to create a profile
+        event(new UserRegistered($user));
     }
 }
