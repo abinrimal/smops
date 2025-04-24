@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class UserProfile extends Model
 {
     use HasFactory;
-
+    
     protected $fillable = [
         'user_id',
         'company_name',
@@ -24,7 +24,8 @@ class UserProfile extends Model
         'pay_id',
     ];
 
-    public function user(){
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
 

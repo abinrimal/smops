@@ -2,9 +2,8 @@
 
 namespace App\Providers;
 
-use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
-use App\Events\UserRegistered;
 use App\Listeners\CreateUserProfile;
+use Illuminate\Support\ServiceProvider;
 
 class EventServiceProvider extends ServiceProvider
 {
@@ -14,11 +13,17 @@ class EventServiceProvider extends ServiceProvider
         ],
     ];
 
+    /**
+     * Register services.
+     */
     public function register(): void
     {
-        //
+        
     }
 
+    /**
+     * Bootstrap services.
+     */
     public function boot(): void
     {
         //

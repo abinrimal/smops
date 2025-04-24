@@ -2,7 +2,7 @@
 
 namespace App\Listeners;
 
-use App\Events\UserRegistered;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
 
@@ -21,14 +21,14 @@ class CreateUserProfile
     /**
      * Handle the event.
      */
-    public function handle(UserRegistered $event): void
+    public function handle(Registered $event): void
     {
         UserProfile::create([
             'user_id' => $event->user->id,
             'company_name' => null, // Default values or null
             'abn' => null,
             'phone' => null,
-            'email' => $event->user->email, // Example of copying from the User model
+            'email' => $event->user->email, //copying from the User model
             'logo' => null,
             'website' => null,
             'account_name' => null,

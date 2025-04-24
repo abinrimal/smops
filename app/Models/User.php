@@ -46,7 +46,8 @@ class User extends Authenticatable
         ];
     }
 
-    public function user(){
+    public function profile()
+    {
         return $this->hasOne(UserProfile::class);
     }
 }
