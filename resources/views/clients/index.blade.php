@@ -2,7 +2,7 @@
 
 @section('content')
 
-<div class="container mt-5">
+<div class="container mt-8">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h2>Your Clients</h2>
         <a href="{{ route('clients.create') }}" class="btn btn-primary">+ Add Client</a>
@@ -25,10 +25,11 @@
             <thead>
                 <tr>
                     <th>#</th>
+                    <th>Contact Person</th>
                     <th>Company</th>
                     <th>ABN</th>
                     <th>Phone</th>
-                    <th>Email</th>
+                    <th>Address</th>
                     <th>Website</th>
                     <th>Actions</th>
                 </tr>
@@ -37,10 +38,11 @@
                 @foreach($clients as $index => $client)
                     <tr>
                         <td>{{ $clients->firstItem() + $index }}</td>
+                        <td>{{ $client->contact_person}}</td>
                         <td>{{ $client->company}}</td>
                         <td>{{ $client->abn }}</td>
                         <td>{{ $client->phone }}</td>
-                        <td>{{ $client->email }}</td>
+                        <td>{{ $client->address }}</td>
                         <td><a href="{{ $client->website }}" target="_blank">{{ $client->website }}</a></td>
                         <td>
                             <a href="{{ route('clients.edit', $client) }}" class="btn btn-sm btn-warning">Edit</a>

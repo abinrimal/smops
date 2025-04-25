@@ -44,7 +44,7 @@ class ClientController extends Controller
      */
     public function store(StoreClientRequest $request)
     {
-        $$data = $request->validated();
+        $data = $request->validated();
 
         if ($request->hasFile('logo')) {
             $data['logo'] = $request->file('logo')->store('client-logos', 'public');
