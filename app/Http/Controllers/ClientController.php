@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreClientRequest;
+use App\Http\Requests\UpdateClientRequest;
 use App\Models\Client;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -26,10 +28,7 @@ class ClientController extends Controller
         }
 
         $clients = $query->orderBy('created_at', 'desc')->paginate(10);
-
         return view('clients.index', compact('clients'));
-
-
     }
 
     /**
@@ -43,28 +42,19 @@ class ClientController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreClientRequest $request)
     {
-        $data = $request->validate([
-            'contact_person' => 'required|string|max:255',
-            'company' => 'required|string|max:255',
-            'abn' => 'required|string|max:20',
-            'address' => 'nullable|string|max:255',
-            'phone' => 'nullable|string|max:20',
-            'email' => 'nullable|email|max:255',
-            'logo' => 'nullable|image|max:2048',
-            'website' => 'nullable|url|max:255',
-        ]);
+        $$data = $request->validated();
 
         if ($request->hasFile('logo')) {
             $data['logo'] = $request->file('logo')->store('client-logos', 'public');
         }
-
+    
         $data['user_id'] = Auth::id();
         Client::create($data);
-
+    
         return redirect()->route('clients.index')->with('success', 'Client added successfully!');
-    }
+     }
 
     /**
      * Display the specified resource.
@@ -86,25 +76,15 @@ class ClientController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Client $client)
+    public function update(UpdateClientRequest $request, Client $client)
     {
-        $this->authorize('update', $client);
-
-        $data = $request->validate([
-            'contact_person' => 'required|string|max:255',
-            'company' => 'required|string|max:255',
-            'abn' => 'required|string|max:20',
-            'address' => 'nullable|string|max:255',
-            'phone' => 'nullable|string|max:20',
-            'email' => 'nullable|email|max:255',
-            'logo' => 'nullable|image|max:2048',
-            'website' => 'nullable|url|max:255',
-        ]);
+        $data = $request->validated();
 
         if ($request->hasFile('logo')) {
             $data['logo'] = $request->file('logo')->store('client-logos', 'public');
         }
 
+        $data['user_id'] = Auth::id();
         $client->update($data);
 
         return redirect()->route('clients.index')->with('success', 'Client updated successfully!');
