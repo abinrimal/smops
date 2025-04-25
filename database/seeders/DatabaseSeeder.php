@@ -4,6 +4,8 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use App\Models\UserProfile;
+use App\Models\Client;
+
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -20,6 +22,14 @@ class DatabaseSeeder extends Seeder
             UserProfile::factory()->create([
                 'user_id' => $user->id,
             ]);
+
+            // Create 3 clients for each user
+            Client::factory(3)->create([
+                'user_id' => $user->id, // Link multiple clients to the user
+            ]);
         });
+
+        
+
     }
 }

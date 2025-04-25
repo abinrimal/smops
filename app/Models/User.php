@@ -50,4 +50,8 @@ class User extends Authenticatable
     {
         return $this->hasOne(UserProfile::class);
     }
+
+    public function clients(){
+        return $this->hasMany(Client::class);
+    }
 }

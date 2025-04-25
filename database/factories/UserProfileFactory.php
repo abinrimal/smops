@@ -5,6 +5,8 @@ namespace Database\Factories;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use App\Models\UserProfile;
 use App\Models\User;
+use App\Helpers\ClientHelper;
+
 
 /**
  * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\UserProfile>
@@ -20,18 +22,19 @@ class UserProfileFactory extends Factory
 
     public function definition(): array
     {
+        $company = fake()->unique()->company();
 
         return [
-            'company_name' => $this->faker->company,
-            'abn' => $this->faker->regexify('[0-9]{11}'),
-            'phone' => $this->faker->phoneNumber,
-            'email' => $this->faker->unique()->safeEmail,
-            'logo' => null,
-            'website' => $this->faker->url,
-            'account_name' => $this->faker->name,
-            'bsb' => $this->faker->numerify('###-###'),
-            'account_number' => $this->faker->bankAccountNumber,
-            'pay_id' => $this->faker->email,
-        ];
+            'company_name'   => $company,
+            'abn'            => ClientHelper::generateValidABN(),
+            'phone'          => fake()->phoneNumber(),
+            'email'          => ClientHelper::generateCompanyEmail($company),
+            'logo'           => ClientHelper::generateLogoUrl($company),
+            'website'        => ClientHelper::generateCompanyDomain($company),
+            'account_name'   => fake()->name(),
+            'bsb'            => fake()->numerify('###-###'),
+            'account_number' => fake()->bankAccountNumber(),
+            'pay_id'         => fake()->email(),
+                ];
     }
 }
