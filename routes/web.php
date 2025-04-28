@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\InvoiceController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Auth;
@@ -13,14 +14,22 @@ Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
-// User profile CRUD routes (only for logged-in users)
+
 Route::middleware('auth')->group(function () {
-    // Custom route for user's profile
+    
     Route::get('/my-profile', [UserProfileController::class, 'show'])->name('profile.show');
     Route::get('/my-profile/edit', [UserProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/my-profile', [UserProfileController::class, 'update'])->name('profile.update');
 
-    //Custom route for Clients
+    
     Route::resource('clients', ClientController::class);
+    Route::get('/clients/{id}', [ClientController::class, 'getClientDetails']);
+
+    Route::resource('invoices', InvoiceController::class);
+    Route::post('/invoices/{invoice}/mark-paid', [InvoiceController::class, 'markPaid'])->name('invoices.markPaid');
+    Route::get('/invoices/{invoice}/pdf', [InvoiceController::class, 'generatePDF'])->name('invoices.pdf');
+    Route::delete('/invoices/bulk-delete', [InvoiceController::class, 'bulkDelete'])->name('invoices.bulkDelete');
+
+    
 
 });

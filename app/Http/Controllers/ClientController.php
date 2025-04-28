@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateClientRequest;
 use App\Models\Client;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class ClientController extends Controller
 {
@@ -100,4 +101,22 @@ class ClientController extends Controller
 
         return redirect()->route('clients.index')->with('success', 'Client deleted successfully!');
     }
+
+    public function getClientDetails($id)
+    {
+        Log::info("getClientDetails method hit for client ID: " . $id);
+        dd('hello World');
+        // Fetch the client using the ID
+        $client = Client::find($id);
+    
+        // Check if the client is found
+        if (!$client) {
+            // Return a JSON response indicating no client found
+            return response()->json(['error' => 'Client not found'], 404);
+        }
+    
+        // Return the client details as JSON
+        return response()->json($client);
+    }
+
 }
