@@ -61,6 +61,11 @@
                 <label>Due Date</label>
                 <input type="date" name="due_date" value="{{ old('due_date', \Carbon\Carbon::parse($invoice->due_date)->toDateString()) }}" required class="form-input w-full">
             </div>
+            <div class="mb-4">
+                <label>Period: </label>
+                <input type="date" name="period_from" value="{{ old('period_from', \Carbon\Carbon::parse($invoice->period_from)->toDateString()) }}" class="form-input w-full"> to 
+                <input type="date" name="period_to" value="{{ old('period_to', \Carbon\Carbon::parse($invoice->period_to)->toDateString()) }}" class="form-input w-full">
+            </div>
 
             <div class="mb-4">
                 <label>Client</label>

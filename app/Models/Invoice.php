@@ -12,6 +12,8 @@ class Invoice extends Model
         'invoice_no',
         'invoice_date',
         'due_date',
+        'period_from',
+        'period_to',
         'client_id',
         'user_id',
         'sub_total',

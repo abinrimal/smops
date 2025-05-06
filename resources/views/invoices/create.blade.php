@@ -30,16 +30,11 @@
                 <label>Due Date</label>
                 <input type="date" name="due_date" required class="form-input w-full">
             </div>
-        </div>
-
-        <div class="mb-4">
-            <label>Tax Rate (%)</label>
-            <input type="number" name="tax_rate" step="0.01" class="form-input w-full">
-        </div>
-
-        <div class="mb-4">
-            <label>Invoice Note</label>
-            <textarea name="note" class="form-textarea w-full"></textarea>
+            <div class="w-1/2">
+                <label>Period: </label>
+                <input type="date" name="period_from" required class="form-input w-full"> to 
+                <input type="date" name="period_to" required class="form-input w-full">
+            </div>
         </div>
 
         <hr class="my-6">
@@ -55,6 +50,16 @@
         </div>
 
         <button type="button" id="add-item" class="btn btn-sm btn-outline">+ Add Item</button>
+
+        <div class="mb-4">
+            <label>Tax Rate (%)</label>
+            <input type="number" name="tax_rate" step="0.01" class="form-input w-full">
+        </div>
+
+        <div class="mb-4">
+            <label>Invoice Note</label>
+            <textarea name="note" class="form-textarea w-full"></textarea>
+        </div>
 
         <div class="mt-6">
             <button type="submit" class="btn btn-primary">Save Invoice</button>

@@ -2,8 +2,10 @@
 
 @section('content')
 <div class="container py-5">
-    <h1 class="mb-4">All Invoices</h1>
-
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="mb-4">All Invoices</h1>
+        <a  class="btn btn-primary" href="{{route('invoices.create')}}">Add +</a>
+    </div>
     {{-- Alerts --}}
     @if (session()->has('message'))
         <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -11,7 +13,6 @@
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     @endif
-
     @if ($errors->any())
         <div class="alert alert-danger alert-dismissible fade show" role="alert">
             <ul class="mb-0">
