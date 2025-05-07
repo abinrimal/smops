@@ -72,38 +72,51 @@
         </div>
     </div>
 
+    <!-- Computer and Time Period Fields -->
+    <p><strong>Period:</strong> {{ $invoice->period_from }} to {{ $invoice->period_to }}</p>
+
+    <!-- Table for Invoice Items -->
     <table>
         <thead>
             <tr>
-                <th style="text-align: center;">Description/Location</th>
-                <th style="text-align: center;">Total Hours</th>
-                <th style="text-align: center;">Rate</th>
-                <th style="text-align: center;">Amount</th>
+                <th>Description/Location</th>
+                <th>Name</th>
+                <th>Date</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Total Hours</th>
+                <th>Rate</th>
+                <th>Total Amount</th>
             </tr>
         </thead>
         <tbody>
             @foreach ($invoice->items as $item)
                 <tr>
                     <td>{{ $item->description }}</td>
-                    <td>{{ $item->quantity }}</td>
+                    <td>{{ $item->name }}</td>
+                    <td>{{ \Carbon\Carbon::parse($item->date)->format('Y-m-d') }}</td>
+                    <td>{{ \Carbon\Carbon::parse($item->start_time)->format('H:i') }}</td>
+                    <td>{{ \Carbon\Carbon::parse($item->end_time)->format('H:i') }}</td>
+                    <td>{{ $item->total_hours }}</td>
                     <td class="amount-right">{{ $item->rate }}</td>
-                    <td class="amount-right">$ {{ $item->amount }}</td>
+                    <td class="amount-right">$ {{ number_format($item->amount, 2) }}</td>
                 </tr>
             @endforeach
             <tr>
-                <td class="no-border" colspan="3" style="text-align: right;"><strong>Sub Total:</strong></td>
-                <td class="amount-right">$ {{ $invoice->sub_total }}</td>
+                <td class="no-border" colspan="7" style="text-align: right;"><strong>Sub Total:</strong></td>
+                <td class="amount-right">$ {{ number_format($invoice->sub_total, 2) }}</td>
             </tr>
             <tr>
-                <td class="no-border" colspan="3" style="text-align: right;"><strong>GST ({{ $invoice->tax_rate }}%) :</strong></td>
-                <td class="amount-right">$ {{ $invoice->tax_amount }}</td>
+                <td class="no-border" colspan="7" style="text-align: right;"><strong>GST ({{ $invoice->tax_rate }}%) :</strong></td>
+                <td class="amount-right">$ {{ number_format($invoice->tax_amount, 2) }}</td>
             </tr>
             <tr>
-                <td class="no-border" colspan="3" style="text-align: right;"><strong>Total:</strong></td>
-                <td class="amount-right"><strong>$ {{ $invoice->total }}</strong></td>
+                <td class="no-border" colspan="7" style="text-align: right;"><strong>Total:</strong></td>
+                <td class="amount-right"><strong>$ {{ number_format($invoice->total, 2) }}</strong></td>
             </tr>
         </tbody>
     </table>
+
     <p style="text-decoration: underline;"><strong>Banking Details</strong></p>
     <p style="margin-top: 30px;"><strong>Account Name:</strong> {{ $invoice->user->profile->account_name ?? 'N/A' }}</p>
     <p style="margin-top: 10px;"><strong>BSB:</strong> {{ $invoice->user->profile->bsb ?? 'N/A' }}</p>

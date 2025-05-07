@@ -32,7 +32,9 @@ class InvoiceController extends Controller
     
     public function create()
     {
+        
         $clients = Auth::user()->clients()->get(); // Only user's clients
+        
         return view('invoices.create', compact('clients'));
     }
 
@@ -46,7 +48,7 @@ class InvoiceController extends Controller
 
             // Calculate subtotal
             $subTotal = collect($items)->sum(function ($item) {
-                return $item['quantity'] * ($item['rate'] ?? 0);
+                return $item['total_hours'] * ($item['rate'] ?? 0);
             });
 
             // Calculate tax
@@ -75,12 +77,17 @@ class InvoiceController extends Controller
             foreach ($items as $item) {
                 InvoiceItem::create([
                     'invoice_id'  => $invoice->id,
+                    'name'        => $item['name'] ?? null,
                     'description' => $item['description'],
-                    'quantity'    => $item['quantity'],
+                    'date'        => $item['date'] ?? null,
+                    'start_time' => $item['start_time'] ? $item['start_time'] . ':00' : null,
+                    'end_time'   => $item['end_time']   ? $item['end_time'] . ':00' : null,
+                    'total_hours' => $item['total_hours'],
                     'rate'        => $item['rate'] ?? 0,
-                    'amount'      => $item['quantity'] * ($item['rate'] ?? 0),
+                    'amount'      => $item['total_hours'] * ($item['rate'] ?? 0),
                 ]);
             }
+            
 
             DB::commit();
 
@@ -121,55 +128,66 @@ class InvoiceController extends Controller
 
     public function update(StoreInvoiceRequest $request, $id)
     {
-        $invoice = Invoice::findOrFail($id);
+        try {
+            $invoice = Invoice::findOrFail($id);
 
-        // Ensure the invoice belongs to the authenticated user
-        if ($invoice->user_id != Auth::id()) {
-            return redirect()->route('invoices.index')->with('error', 'You are not authorized to update this invoice.');
-        }
+            // Ensure the invoice belongs to the authenticated user
+            if ($invoice->user_id != Auth::id()) {
+                return redirect()->route('invoices.index')->with('error', 'You are not authorized to update this invoice.');
+            }
 
-        $items = $request->input('items');
+            $items = $request->input('items');
 
-        // Calculate subtotal
-        $subTotal = collect($items)->sum(function ($item) {
-            return $item['quantity'] * ($item['rate'] ?? 0);
-        });
+            // Calculate subtotal
+            $subTotal = collect($items)->sum(function ($item) {
+                return $item['total_hours'] * ($item['rate'] ?? 0);
+            });
 
-        // Calculate tax
-        $taxRate = $request->input('tax_rate', 0);
-        $taxAmount = ($taxRate / 100) * $subTotal;
-        $total = $subTotal + $taxAmount;
+            // Calculate tax
+            $taxRate = $request->input('tax_rate', 0);
+            $taxAmount = ($taxRate / 100) * $subTotal;
+            $total = $subTotal + $taxAmount;
 
-        // Update invoice
-        $invoice->update([
-            'invoice_no'   => $request->invoice_no,
-            'invoice_date' => $request->invoice_date,
-            'due_date'     => $request->due_date,
-            'period_from'  => $request->period_from,
-            'period_to'    => $request->period_to,
-            'client_id'    => $request->client_id,
-            'sub_total'    => $subTotal,
-            'tax_rate'     => $taxRate,
-            'tax_amount'   => $taxAmount,
-            'total'        => $total,
-            'status'       => $invoice->status,  // status remains unchanged
-            'note'         => $request->note,
-        ]);
-
-        // Delete existing items and add updated ones
-        $invoice->items()->delete();
-
-        foreach ($items as $item) {
-            InvoiceItem::create([
-                'invoice_id'  => $invoice->id,
-                'description' => $item['description'],
-                'quantity'    => $item['quantity'],
-                'rate'        => $item['rate'] ?? 0,
-                'amount'      => $item['quantity'] * ($item['rate'] ?? 0),
+            // Update invoice
+            $invoice->update([
+                'invoice_no'   => $request->invoice_no,
+                'invoice_date' => $request->invoice_date,
+                'due_date'     => $request->due_date,
+                'period_from'  => $request->period_from,
+                'period_to'    => $request->period_to,
+                'client_id'    => $request->client_id,
+                'sub_total'    => $subTotal,
+                'tax_rate'     => $taxRate,
+                'tax_amount'   => $taxAmount,
+                'total'        => $total,
+                'status'       => $invoice->status,  // status remains unchanged
+                'note'         => $request->note,
             ]);
-        }
 
-        return redirect()->route('invoices.index')->with('success', 'Invoice updated successfully!');
+            // Delete existing items and add updated ones
+            $invoice->items()->delete();
+
+            foreach ($items as $item) {
+               
+                InvoiceItem::create([
+                    'invoice_id'  => $invoice->id,
+                    'name'        => $item['name'] ?? null,
+                    'description' => $item['description'],
+                    'date'        => $item['date'] ?? null,
+                    'start_time' => $item['start_time'] ? $item['start_time'] . ':00' : null,
+                    'end_time'   => $item['end_time']   ? $item['end_time'] . ':00' : null,
+                    'total_hours' => $item['total_hours'],
+                    'rate'        => $item['rate'] ?? 0,
+                    'amount'      => $item['total_hours'] * ($item['rate'] ?? 0),
+                ]);
+            }
+            
+
+            return redirect()->route('invoices.index')->with('success', 'Invoice updated successfully!');
+        }
+        catch (\Exception $e) {
+            return back()->withErrors(['error' => 'Something went wrong: ' . $e->getMessage()]);
+        }
     }
 
     public function generatePDF($id)

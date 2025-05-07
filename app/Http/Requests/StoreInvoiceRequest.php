@@ -21,8 +21,10 @@ class StoreInvoiceRequest extends FormRequest
      */
     public function rules(): array
     {
+        $invoiceId = $this->route('invoice');
+        
         return [
-            'invoice_no'    => 'required|string|max:255|unique:invoices,invoice_no',
+            'invoice_no'    => 'unique:invoices,invoice_no,' . $invoiceId,
             'invoice_date'  => 'required|date',
             'due_date'      => 'required|date|after_or_equal:invoice_date',
             'client_id'     => 'required|exists:clients,id',
@@ -31,7 +33,7 @@ class StoreInvoiceRequest extends FormRequest
 
             'items'              => 'required|array|min:1',
             'items.*.description'=> 'required|string|max:255',
-            'items.*.quantity'   => 'required|numeric|min:0.01',
+            'items.*.total_hours'   => 'required|numeric|min:0.01',
             'items.*.rate'       => 'nullable|numeric|min:0',
         ];
     }

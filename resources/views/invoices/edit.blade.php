@@ -2,17 +2,15 @@
 
 @section('content')
     <div class="max-w-4xl mx-auto">
-        <h2 class="text-xl font-bold mb-4">Edit Invoice</h2>
+        <h2 class="text-xl font-bold mb-4">Update Invoice</h2>
         
-        @if (session('success'))
-            <div class="alert alert-success">
-                {{ session('success') }}
-            </div>
-        @endif
-
-        @if (session('error'))
+        @if ($errors->any())
             <div class="alert alert-danger">
-                {{ session('error') }}
+                <ul class="list-disc pl-5">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
             </div>
         @endif
 
@@ -82,16 +80,36 @@
 
             <h3 class="font-bold mb-2">Invoice Items</h3>
 
-            <div id="items-wrapper">
-                @foreach ($invoice->items as $index => $item)
-                    <div class="flex gap-4 item-row mb-2" id="item-{{ $index }}">
-                        <input type="text" name="items[{{ $index }}][description]" value="{{ old('items.' . $index . '.description', $item->description) }}" required class="form-input w-full" placeholder="Description">
-                        <input type="number" name="items[{{ $index }}][quantity]" step="0.01" value="{{ old('items.' . $index . '.quantity', $item->quantity) }}" required class="form-input w-32" placeholder="Quantity">
-                        <input type="number" name="items[{{ $index }}][rate]" step="0.01" value="{{ old('items.' . $index . '.rate', $item->rate) }}" class="form-input w-32" placeholder="Rate">
-                        <button type="button" class="remove-item btn btn-danger" data-index="{{ $index }}">Remove</button>
-                    </div>
-                @endforeach
-            </div>
+            <table class="w-full table-auto border-collapse mb-6">
+                <thead>
+                    <tr>
+                        <th class="px-4 py-2">Description</th>
+                        <th class="px-4 py-2">Name</th>
+                        <th class="px-4 py-2">Date</th>
+                        <th class="px-4 py-2">Start Time</th>
+                        <th class="px-4 py-2">End Time</th>
+                        <th class="px-4 py-2">Total Hours</th>
+                        <th class="px-4 py-2">Rate</th>
+                        <th class="px-4 py-2">Amount</th>
+                        <th class="px-4 py-2">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="items-wrapper">
+                    @foreach ($invoice->items as $index => $item)
+                        <tr class="item-row mb-4" id="item-{{ $index }}">
+                            <td><input type="text" name="items[{{ $index }}][description]" value="{{ old('items.' . $index . '.description', $item->description) }}" required class="form-input w-full" placeholder="Description"></td>
+                            <td><input type="text" name="items[{{ $index }}][name]" value="{{ old('items.' . $index . '.name', $item->name) }}" class="form-input w-48" placeholder="Name"></td>
+                            <td><input type="date" name="items[{{ $index }}][date]" value="{{ old('items.' . $index . '.date', $item->date instanceof \Carbon\Carbon ? $item->date->format('Y-m-d') : $item->date) }}" class="form-input w-48"></td>
+                            <td><input type="time" name="items[{{ $index }}][start_time]" value="{{ old('items.' . $index . '.start_time', \Carbon\Carbon::parse($item->start_time)->format('H:i')) }}" class="form-input w-32"></td>
+                            <td><input type="time" name="items[{{ $index }}][end_time]" value="{{ old('items.' . $index . '.end_time', \Carbon\Carbon::parse($item->end_time)->format('H:i')) }}" class="form-input w-32"></td>
+                            <td><input type="number" name="items[{{ $index }}][total_hours]" step="0.01" value="{{ old('items.' . $index . '.total_hours', $item->total_hours) }}" required class="form-input w-32" placeholder="Total Hours"></td>
+                            <td><input type="number" name="items[{{ $index }}][rate]" step="0.01" value="{{ old('items.' . $index . '.rate', $item->rate) }}" class="form-input w-32" placeholder="Rate"></td>
+                            <td><input type="number" name="items[{{ $index }}][amount]" step="0.01" value="{{ old('items.' . $index . '.amount', $item->amount) }}" class="form-input w-32" placeholder="Amount"></td>
+                            <td><button type="button" class="remove-item btn btn-danger" data-index="{{ $index }}">Remove</button></td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
 
             <button type="button" id="add-item" class="btn btn-secondary mb-4">Add Item</button>
 
@@ -103,12 +121,12 @@
             </div>
 
             <div class="mb-4">
-                <label>Tax Rate (%)</label>
+                <label>GST(%)</label>
                 <input type="number" name="tax_rate" value="{{ old('tax_rate', $invoice->tax_rate) }}" class="form-input w-full" step="0.01">
             </div>
 
             <div class="mb-4">
-                <label>Tax Amount</label>
+                <label>GST Amount</label>
                 <input type="text" id="tax-amount" value="{{ old('tax_amount', $invoice->tax_amount) }}" class="form-input w-full" readonly>
             </div>
 
@@ -127,116 +145,93 @@
     </div>
 
     <script>
-        function updateClientDetails() {
-            const clientId = document.getElementById('client_id').value;
-            
-            fetch(`/clients/${clientId}`)
-                .then(response => {
-                    // Log response status and headers
-                    console.log(response.status);
-                    console.log(response.headers);
+    document.addEventListener('DOMContentLoaded', function() {
+        // Function to update total hours and amount for each item
+        function updateItemDetails(index) {
+            const startTime = document.querySelector(`input[name="items[${index}][start_time]"]`).value;
+            const endTime = document.querySelector(`input[name="items[${index}][end_time]"]`).value;
+            const rate = parseFloat(document.querySelector(`input[name="items[${index}][rate]"]`).value) || 0;
+            const totalHoursInput = document.querySelector(`input[name="items[${index}][total_hours]"]`);
+            const amountInput = document.querySelector(`input[name="items[${index}][amount]"]`);
 
-                    if (!response.ok) {
-                        // Handle server errors, if any
-                        return response.text().then(text => { 
-                            console.error(text);
-                            throw new Error('Failed to fetch client details');
-                        });
-                    }
+            if (startTime && endTime) {
+                const start = new Date(`1970-01-01T${startTime}Z`);
+                const end = new Date(`1970-01-01T${endTime}Z`);
 
-                    // Parse the response as JSON
-                    return response.json();
-                })
-                .then(data => {
-                    // Check if the response contains an error
-                    if (data.error) {
-                        alert(data.error);
-                    } else {
-                        // Update the client details on the form
-                        document.getElementById('client-company').textContent = data.company;
-                        document.getElementById('client-email').textContent = data.email;
-                        document.getElementById('client-address').textContent = data.address;
-                        document.getElementById('client-phone').textContent = data.phone;
-                    }
-                })
-                .catch(error => {
-                    console.error('Error fetching client details:', error);
-                    alert('There was an error fetching the client details.');
-                });
+                let totalHours = (end - start) / (1000 * 60 * 60); // Time difference in hours
+                if (totalHours < 0) totalHours += 24; // Adjust if end time is earlier than start time (overnight scenario)
+
+                totalHoursInput.value = totalHours.toFixed(2); // Update total hours
+                amountInput.value = (totalHours * rate).toFixed(2); // Update amount
+            }
         }
 
+        // Function to update subtotal, tax amount, and total
+        function updateInvoiceTotals() {
+            let subtotal = 0;
+            const itemRows = document.querySelectorAll('.item-row');
 
-
-        document.addEventListener('DOMContentLoaded', function() {
-            let itemIndex = {{ count($invoice->items) }}; // Starting index for new items
-
-            // Function to calculate subtotal, tax, and total
-            function calculateTotals() {
-                let subtotal = 0;
-                let taxRate = parseFloat(document.querySelector('input[name="tax_rate"]').value) || 0;
-                let taxAmount = 0;
-                let total = 0;
-
-                // Loop through all item rows and calculate subtotal
-                document.querySelectorAll('.item-row').forEach(function(row) {
-                    let quantity = parseFloat(row.querySelector('input[name^="items"][name$="[quantity]"]').value) || 0;
-                    let rate = parseFloat(row.querySelector('input[name^="items"][name$="[rate]"]').value) || 0;
-                    let amount = quantity * rate;
-                    subtotal += amount;
-                });
-
-                // Calculate tax amount
-                taxAmount = (taxRate / 100) * subtotal;
-
-                // Calculate total
-                total = subtotal + taxAmount;
-
-                // Update the displayed values
-                document.getElementById('sub-total').value = subtotal.toFixed(2);
-                document.getElementById('tax-amount').value = taxAmount.toFixed(2);
-                document.getElementById('total').value = total.toFixed(2);
-            }
-
-            // Add new item row
-            document.getElementById('add-item').addEventListener('click', function() {
-                const itemRow = document.createElement('div');
-                itemRow.classList.add('flex', 'gap-4', 'item-row', 'mb-2');
-                itemRow.setAttribute('id', `item-${itemIndex}`);
-
-                itemRow.innerHTML = `
-                    <input type="text" name="items[${itemIndex}][description]" required class="form-input w-full" placeholder="Description">
-                    <input type="number" name="items[${itemIndex}][quantity]" step="0.01" required class="form-input w-32" placeholder="Quantity">
-                    <input type="number" name="items[${itemIndex}][rate]" step="0.01" class="form-input w-32" placeholder="Rate">
-                    <button type="button" class="remove-item btn btn-danger" data-index="${itemIndex}">Remove</button>
-                `;
-                document.getElementById('items-wrapper').appendChild(itemRow);
-
-                itemIndex++;
-                calculateTotals(); // Recalculate totals after adding a new item
+            itemRows.forEach((row, index) => {
+                const amount = parseFloat(row.querySelector(`input[name="items[${index}][amount]"]`).value) || 0;
+                subtotal += amount;
             });
 
-            // Remove item row
-            document.getElementById('items-wrapper').addEventListener('click', function(event) {
-                if (event.target && event.target.classList.contains('remove-item')) {
-                    const index = event.target.getAttribute('data-index');
-                    const itemRow = document.getElementById(`item-${index}`);
-                    itemRow.remove();
-                    calculateTotals(); // Recalculate totals after removing an item
-                }
-            });
+            const taxRate = parseFloat(document.querySelector('input[name="tax_rate"]').value) || 0;
+            const taxAmount = (subtotal * (taxRate / 100)).toFixed(2);
+            const total = (subtotal + parseFloat(taxAmount)).toFixed(2);
 
-            // Recalculate totals when quantity or rate is changed
-            document.getElementById('items-wrapper').addEventListener('input', function(event) {
-                if (event.target && (event.target.name.includes('[quantity]') || event.target.name.includes('[rate]'))) {
-                    calculateTotals();
-                }
-            });
+            // Update the values in the form
+            document.getElementById('sub-total').value = subtotal.toFixed(2);
+            document.getElementById('tax-amount').value = taxAmount;
+            document.getElementById('total').value = total;
+        }
 
-            // Initial calculation of totals when the page loads
-            calculateTotals();
+        // Event listener for adding new items
+        document.getElementById('add-item').addEventListener('click', function() {
+            const index = document.querySelectorAll('.item-row').length;
 
-           
-            
+            const newItemRow = `
+                <tr class="item-row mb-4" id="item-${index}">
+                    <td><input type="text" name="items[${index}][description]" required class="form-input w-full" placeholder="Description"></td>
+                    <td><input type="text" name="items[${index}][name]" class="form-input w-48" placeholder="Name"></td>
+                    <td><input type="date" name="items[${index}][date]" class="form-input w-48"></td>
+                    <td><input type="time" name="items[${index}][start_time]" class="form-input w-32" onchange="updateItemDetails(${index})"></td>
+                    <td><input type="time" name="items[${index}][end_time]" class="form-input w-32" onchange="updateItemDetails(${index})"></td>
+                    <td><input type="number" name="items[${index}][total_hours]" step="0.01" class="form-input w-32" placeholder="Total Hours" readonly></td>
+                    <td><input type="number" name="items[${index}][rate]" step="0.01" class="form-input w-32" placeholder="Rate" onchange="updateItemDetails(${index})"></td>
+                    <td><input type="number" name="items[${index}][amount]" step="0.01" class="form-input w-32" placeholder="Amount" readonly></td>
+                    <td><button type="button" class="remove-item btn btn-danger" data-index="${index}">Remove</button></td>
+                </tr>
+            `;
+
+            document.getElementById('items-wrapper').insertAdjacentHTML('beforeend', newItemRow);
         });
-    </script>
+
+        // Event delegation for removing item rows
+        document.getElementById('items-wrapper').addEventListener('click', function(event) {
+            if (event.target.classList.contains('remove-item')) {
+                const index = event.target.getAttribute('data-index');
+                const row = document.getElementById(`item-${index}`);
+                row.remove();
+                updateInvoiceTotals(); // Recalculate totals after removal
+            }
+        });
+
+        // Listen to input changes to update totals when needed
+        document.getElementById('items-wrapper').addEventListener('input', function(event) {
+            if (event.target.matches('input[name*="[start_time]"], input[name*="[end_time]"], input[name*="[rate]"]')) {
+                const index = event.target.closest('tr').id.replace('item-', '');
+                updateItemDetails(index); // Update item details (hours and amount)
+                updateInvoiceTotals(); // Recalculate totals
+            }
+        });
+
+        // Initialize the form with existing data (if any)
+        document.querySelectorAll('.item-row').forEach((row, index) => {
+            updateItemDetails(index); // Initialize each item row's details
+        });
+        updateInvoiceTotals(); // Initialize invoice totals
+    });
+</script>
+
 @endsection

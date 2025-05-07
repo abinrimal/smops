@@ -1,8 +1,9 @@
 // Fonts
 @import url('https://fonts.bunny.net/css?family=Nunito');
 
-// Variables
-@import 'variables';
 
-// Bootstrap
+// First, use any Sass modules
+@import 'variables' ;
 @import 'bootstrap/scss/bootstrap';
+
+
