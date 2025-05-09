@@ -22,7 +22,11 @@ jobs:
     - name: 📦 Install PHP dependencies
       run: composer install --optimize-autoloader --no-interaction
 
-    - name: ⚙️ Generate Auth Scaffolding (if using authentication)
+    - name: ⚙️ Set Environment to Local
+      run: |
+        echo "APP_ENV=local" >> .env
+
+    - name: ⚙️ Generate Auth Scaffolding (if not production)
       run: |
         php artisan ui bootstrap --auth
         php artisan migrate
