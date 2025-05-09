@@ -1,23 +1,43 @@
-/.phpunit.cache
+# Laravel
+/vendor
 /node_modules
 /public/build
 /public/hot
 /public/storage
 /storage/*.key
 /storage/pail
-/vendor
+/storage/logs/*.log
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/bootstrap/cache/*.php
+/database/*.sqlite
+
+# Environment Files
 .env
+.env.*
 .env.backup
 .env.production
-.phpactor.json
-.phpunit.result.cache
-Homestead.json
-Homestead.yaml
+
+# Debug / Logs
+*.log
 npm-debug.log
 yarn-error.log
-/auth.json
-/.fleet
+.phpunit.result.cache
+/.phpunit.cache
+
+# Editor/IDE/Tools
 /.idea
-/.nova
 /.vscode
+/.fleet
+/.nova
 /.zed
+.phpactor.json
+/auth.json
+
+# OS
+.DS_Store
+
+# Homestead (if used)
+Homestead.json
+Homestead.yaml
