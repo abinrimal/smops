@@ -18,18 +18,27 @@
             @csrf
             @method('PUT')
 
-            <div class="flex gap-12">
-                <!-- Left side: From section (User Profile) -->
-                <div class="w-1/2">
-                    <h3 class="font-bold text-lg mb-4">From</h3>
-                    <p>Prabidhi Labs Pvt. Ltd.</p>
-                    <p>Maharajgunj - 03, Kathmandu, Bagmati 44600, Nepal</p>
-                    <p>ABN: 606838704</p>
-                    <p><strong>{{ Auth::user()->name }}</strong></p> <!-- User Name -->
-                    <p>{{ Auth::user()->email }}</p> <!-- User Email -->
-                    <p>{{ Auth::user()->address }}</p> <!-- User Address (assuming this exists in the user model) -->
-                    <p>{{ Auth::user()->phone }}</p> <!-- User Phone (assuming this exists in the user model) -->
+                <div class="flex">
+                    <!-- Left side: From section (User Profile) -->
+                    <div class="w-1/3">
+                    <p><strong class="block mb-2">From: </strong>{{ Auth::user()->profile->company_name ?? 'N/A' }}</p>
+                    <p><strong>ABN:</strong> {{ Auth::user()->profile->abn ?? 'N/A' }}</p>
+                    <p><strong>Mobile:</strong> {{ Auth::user()->profile->phone ?? 'N/A' }}</p>
+                    <p><strong>Email:</strong> {{ Auth::user()->profile->email ?? 'N/A' }}</p>
+                    <p><strong>Address:</strong> {{ Auth::user()->profile->address ?? 'N/A' }}</p>
                 </div>
+
+                <!-- Logo in the middle -->
+                    <div class="w-1/3 flex justify-end items-start">
+                        @if(Auth::user()->profile->logo)
+                            <img src="{{ asset('storage/' . Auth::user()->profile->logo) }}" 
+                                alt="User Logo" 
+                                class="border rounded object-cover" 
+                                style="width: 100px; height: 100px;">
+                        @else
+                            <span>No Logo</span>
+                        @endif
+                    </div>
 
                 <!-- Right side: To section (Client Info) -->
                 <div class="w-1/2">
@@ -43,7 +52,7 @@
                     <p>{{ $client->phone }}</p>
                 </div>
            
-            </div>
+          
 
             <div class="mb-4">
                 <label>Invoice No.</label>

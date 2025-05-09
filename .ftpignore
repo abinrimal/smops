@@ -1,0 +1,50 @@
+# Ignore vendor and node_modules directories
+/vendor/
+/node_modules/
+
+# Ignore the Laravel public build and hot files
+/public/build/
+/public/hot/
+/public/storage/
+
+# Ignore environment files and backups
+.env
+.env.*
+.env.backup
+.env.production
+
+# Ignore database files (if you use SQLite or other DB files)
+.database/*.sqlite
+
+# Ignore log and cache files
+/storage/logs/*.log
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+
+# Ignore PHPUnit and other cache files
+/.phpunit.result.cache
+/.phpunit.cache
+
+# Ignore editor configuration files (IDE settings)
+/.idea
+/.vscode
+/.fleet
+/.nova
+/.zed
+.phpactor.json
+
+# Ignore logs and error files
+npm-debug.log
+yarn-error.log
+
+# Ignore Homestead files (if used)
+Homestead.json
+Homestead.yaml
+
+# Ignore any other irrelevant files
+.DS_Store
+
+# Ignore public and storage-related files
+/public/hot
+/public/storage

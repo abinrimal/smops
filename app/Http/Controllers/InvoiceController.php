@@ -24,7 +24,7 @@ class InvoiceController extends Controller
             $query->where('status', $request->status);
         }
     
-        $invoices = $query->orderBy('invoice_date', 'desc')->paginate(10);
+        $invoices = $query->orderBy('id', 'desc')->paginate(10);
     
         return view('invoices.index', compact('invoices'));
     }

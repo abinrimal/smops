@@ -1,4 +1,9 @@
 @extends('layouts.app')
+@section('style')
+.bottom-boder{
+    border-bottom: solid 1px #000;
+}
+@endsection
 
 @section('content')
     <div class="max-w-4xl mx-auto">        
@@ -15,20 +20,20 @@
         <form action="{{ route('invoices.store') }}" method="POST">
             @csrf
 
-            <div class="header" style=" margin-bottom: 20px;">
-                <!-- Left side: From section (User Profile) -->
-                <div class="w-1/2">
-                    <p><strong style="margin-bottom: 10px;">From </strong>{{ Auth::user()->profile->company_name ?? 'N/A' }}</p>
-                    <p><strong>ABN </strong> {{ Auth::user()->profile->abn }}<br/>
-                    <p><strong>Mobile </strong> {{ Auth::user()->profile->phone ?? 'N/A' }}<br/>
-                    <p><strong>Email </strong> {{ Auth::user()->profile->email ?? 'N/A' }}</p>
-                    <p><strong>Address </strong> {{ Auth::user()->profile->address ?? 'N/A' }}</p>
+            <div class="d-flex justify-between mb-4">
+                <!-- From section -->
+                <div class="col-md-4">
+                    <p><strong>From:</strong> {{ Auth::user()->profile->company_name ?? 'N/A' }}</p>
+                    <p><strong>ABN:</strong> {{ Auth::user()->profile->abn ?? 'N/A' }}</p>
+                    <p><strong>Mobile:</strong> {{ Auth::user()->profile->phone ?? 'N/A' }}</p>
+                    <p><strong>Email:</strong> {{ Auth::user()->profile->email ?? 'N/A' }}</p>
+                    <p><strong>Address:</strong> {{ Auth::user()->profile->address ?? 'N/A' }}</p>
                 </div>
 
-                <!-- Right side: To section (Client Info) -->
-                <div class="w-1/2">
-                    <p class="font-bold text-lg mb-4">To</p>
-                    <select name="client_id" id="client_id" required class="form-input w-full" onchange="updateClientDetails()">
+                <!-- To section -->
+                <div class="col-md-4">
+                    <p class="fw-bold mb-2">To:</p>
+                    <select name="client_id" id="client_id" required class="form-control">
                         <option value="">Select Client</option>
                         @foreach ($clients as $client)
                             <option value="{{ $client->id }}" {{ old('client_id') == $client->id ? 'selected' : '' }}>
@@ -37,26 +42,40 @@
                         @endforeach
                     </select>
                 </div>
+
+                <!-- Logo section aligned right -->
+                <div class="col-md-4 d-flex justify-content-end align-items-start ms-auto">
+                    @if(Auth::user()->profile->logo)
+                        <img src="{{ asset('storage/' . Auth::user()->profile->logo) }}" 
+                            alt="User Logo" 
+                            class="img-thumbnail" 
+                            style="width: 100px; height: 100px;">
+                    @else
+                        <span>No Logo</span>
+                    @endif
+                </div>
             </div>
+
+
 
             <div class="mb-4">
                 <label>Invoice No. :</label>
-                <input type="text" name="invoice_no" value="{{ old('invoice_no') }}" required class="form-input w-full">
+                <input type="text" name="invoice_no" value="{{ old('invoice_no') }}" required class="form-input w-full bottom-boder">
             </div>
 
             <div class="mb-4">
                 <label>Invoice Date :</label>
-                <input type="date" name="invoice_date" value="{{ old('invoice_date') }}" required class="form-input w-full">
+                <input type="date" name="invoice_date" value="{{ old('invoice_date') }}" required class="form-input w-full bottom-boder">
             </div>
 
             <div class="mb-4">
                 <label>Due Date :</label>
-                <input type="date" name="due_date" value="{{ old('due_date') }}" required class="form-input w-full">
+                <input type="date" name="due_date" value="{{ old('due_date') }}" required class="form-input w-full bottom-boder">
             </div>
             <div class="mb-4">
                 <label>Time Period :</label>
-                <input type="date" name="period_from" value="{{ old('period_from') }}" class="form-input w-full"> to 
-                <input type="date" name="period_to" value="{{ old('period_to') }}" class="form-input w-full">
+                <input type="date" name="period_from" value="{{ old('period_from') }}" class="form-input w-full bottom-boder"> to 
+                <input type="date" name="period_to" value="{{ old('period_to') }}" class="form-input w-full bottom-boder">
             </div>
 
             <hr class="my-6">
@@ -79,12 +98,12 @@
                 </thead>
                 <tbody id="items-wrapper">
                     <tr class="item-row mb-10" id="item-0">
-                        <td><input type="text" name="items[0][description]" required class="form-input w-full" placeholder="Description"></td>
-                        <td><input type="text" name="items[0][name]" class="form-input w-48" placeholder="Name"></td>
-                        <td><input type="date" name="items[0][date]" class="form-input w-48"></td>
+                        <td><input type="text" name="items[0][description]" required class="form-input w-full bottom-boder" placeholder="Description"></td>
+                        <td><input type="text" name="items[0][name]" class="form-input w-48 bottom-boder" placeholder="Name"></td>
+                        <td><input type="date" name="items[0][date]" class="form-input w-48 bottom-boder"></td>
                         <td><input type="time" name="items[0][start_time]" class="form-input w-32" onchange="updateItemDetails(0)"></td>
                         <td><input type="time" name="items[0][end_time]" class="form-input w-32" onchange="updateItemDetails(0)"></td>
-                        <td><input type="number" name="items[0][total_hours]" step="0.01" class="form-input w-32" placeholder="Total Hours" readonly></td>
+                        <td><input type="number" name="items[0][total_hours]" step="0.01" class="form-input w-32 bottom-boder" placeholder="Total Hours" readonly></td>
                         <td><input type="number" name="items[0][rate]" step="0.01" class="form-input w-32" placeholder="Rate" onchange="updateItemDetails(0)"></td>
                         <td><input type="number" name="items[0][amount]" step="0.01" class="form-input w-32" placeholder="Amount" readonly></td>
                         <td><button type="button" class="remove-item btn btn-sm btn-danger" data-index="0">Remove</button></td>
@@ -169,12 +188,12 @@
             const index = document.querySelectorAll('.item-row').length;
             const newItemRow = `
                 <tr class="item-row mb-10" id="item-${index}">
-                    <td><input type="text" name="items[${index}][description]" required class="form-input w-full" placeholder="Description"></td>
-                    <td><input type="text" name="items[${index}][name]" class="form-input w-48" placeholder="Name"></td>
+                    <td><input type="text" name="items[${index}][description]" required class="form-input w-full bottom-boder" placeholder="Description"></td>
+                    <td><input type="text" name="items[${index}][name]" class="form-input w-48 bottom-boder" placeholder="Name"></td>
                     <td><input type="date" name="items[${index}][date]" class="form-input w-48"></td>
                     <td><input type="time" name="items[${index}][start_time]" class="form-input w-32" onchange="updateItemDetails(${index})"></td>
                     <td><input type="time" name="items[${index}][end_time]" class="form-input w-32" onchange="updateItemDetails(${index})"></td>
-                    <td><input type="number" name="items[${index}][total_hours]" step="0.01" class="form-input w-32" placeholder="Total Hours" readonly></td>
+                    <td><input type="number" name="items[${index}][total_hours]" step="0.01" class="form-input w-32 bottom-boder" placeholder="Total Hours" readonly></td>
                     <td><input type="number" name="items[${index}][rate]" step="0.01" class="form-input w-32" placeholder="Rate" onchange="updateItemDetails(${index})"></td>
                     <td><input type="number" name="items[${index}][amount]" step="0.01" class="form-input w-32" placeholder="Amount" readonly></td>
                     <td><button type="button" class="remove-item btn btn-sm btn-danger" data-index="${index}">Remove</button></td>
