@@ -20,7 +20,12 @@ jobs:
         coverage: none
 
     - name: 📦 Install PHP dependencies
-      run: composer install --no-dev --optimize-autoloader --no-interaction
+      run: composer install --optimize-autoloader --no-interaction
+
+    - name: ⚙️ Generate Auth Scaffolding (if using authentication)
+      run: |
+        php artisan ui bootstrap --auth
+        php artisan migrate
 
     - name: 🔐 Setup Node.js
       uses: actions/setup-node@v3
