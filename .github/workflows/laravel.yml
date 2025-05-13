@@ -56,5 +56,5 @@ jobs:
         username: ${{ secrets.FTP_USERNAME }}       # FTP username
         password: ${{ secrets.FTP_PASSWORD }}       # FTP password
         local-dir: ./                               # Local directory to deploy (current directory)
-        server-dir: home/lipilabs/public_html/invoice
+        server-dir: home/lipilabs/public_html/invoice/
 
