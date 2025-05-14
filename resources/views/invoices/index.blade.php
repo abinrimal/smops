@@ -75,7 +75,7 @@
                         </td>
                         <td>${{ number_format($invoice->total, 2) }}</td>
                         <td>
-                            <a href="{{ route('invoices.pdf', $invoice->id) }}" class="btn btn-sm btn-outline-primary">PDF</a>
+                            <a target="_blank" href="{{ route('invoices.pdf', $invoice->id) }}" class="btn btn-sm btn-outline-primary">PDF</a>
                             <a href="{{ route('invoices.edit', $invoice->id) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
                             <button class="btn btn-sm btn-danger mt-1" wire:click="delete({{ $invoice->id }})">Delete</button>
                             <button class="btn btn-sm btn-success mt-1" wire:click="markAsPaid({{ $invoice->id }})">Mark as Paid</button>

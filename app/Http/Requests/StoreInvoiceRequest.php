@@ -25,15 +25,15 @@ class StoreInvoiceRequest extends FormRequest
         
         return [
             'invoice_no'    => 'unique:invoices,invoice_no,' . $invoiceId,
-            'invoice_date'  => 'required|date',
-            'due_date'      => 'required|date|after_or_equal:invoice_date',
+            'invoice_date'  => 'nullable|date',
+            'due_date'      => 'nullable|date|after_or_equal:invoice_date',
             'client_id'     => 'required|exists:clients,id',
             'tax_rate'      => 'nullable|numeric|min:0',
             'note'          => 'nullable|string',
 
             'items'              => 'required|array|min:1',
-            'items.*.description'=> 'required|string|max:255',
-            'items.*.total_hours'   => 'required|numeric|min:0.01',
+            'items.*.description'=> 'nullable|string|max:255',
+            'items.*.total_hours'   => 'nullable|numeric|min:0.01',
             'items.*.rate'       => 'nullable|numeric|min:0',
         ];
     }

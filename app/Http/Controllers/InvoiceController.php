@@ -46,12 +46,33 @@ class InvoiceController extends Controller
         try {
             $items = $request->input('items');
 
-            // Calculate subtotal
-            $subTotal = collect($items)->sum(function ($item) {
-                return $item['total_hours'] * ($item['rate'] ?? 0);
+            // Prepare and normalize items with valid amounts
+            $normalizedItems = collect($items)->map(function ($item) {
+                $hasRateAndHours = isset($item['total_hours'], $item['rate']) &&
+                                is_numeric($item['total_hours']) &&
+                                is_numeric($item['rate']);
+
+                // Use provided amount if available, otherwise calculate or fallback to 0
+                $amount = isset($item['amount']) && is_numeric($item['amount'])
+                    ? floatval($item['amount'])
+                    : ($hasRateAndHours ? floatval($item['total_hours']) * floatval($item['rate']) : 0);
+
+                return [
+                    'name'         => $item['name'] ?? '-',
+                    'description'  => $item['description'] ?? '-',
+                    'date'         => $item['date'] ?? null,
+                    'start_time'   => !empty($item['start_time']) ? $item['start_time'] . ':00' : null,
+                    'end_time'     => !empty($item['end_time']) ? $item['end_time'] . ':00' : null,
+                    'total_hours'  => $item['total_hours'] ?? null,
+                    'rate'         => $item['rate'] ?? null,
+                    'amount'       => $amount,
+                ];
             });
 
-            // Calculate tax
+            // Calculate subtotal from normalized items
+            $subTotal = $normalizedItems->sum('amount');
+
+            // Calculate tax and total
             $taxRate = $request->input('tax_rate', 0);
             $taxAmount = ($taxRate / 100) * $subTotal;
             $total = $subTotal + $taxAmount;
@@ -70,33 +91,23 @@ class InvoiceController extends Controller
                 'tax_amount'   => $taxAmount,
                 'total'        => $total,
                 'status'       => 'due',
-                'note'         => $request->note,
+                'note'         => $request->note ?? null,
             ]);
 
-            // Save items
-            foreach ($items as $item) {
-                InvoiceItem::create([
-                    'invoice_id'  => $invoice->id,
-                    'name'        => $item['name'] ?? null,
-                    'description' => $item['description'],
-                    'date'        => $item['date'] ?? null,
-                    'start_time' => $item['start_time'] ? $item['start_time'] . ':00' : null,
-                    'end_time'   => $item['end_time']   ? $item['end_time'] . ':00' : null,
-                    'total_hours' => $item['total_hours'],
-                    'rate'        => $item['rate'] ?? 0,
-                    'amount'      => $item['total_hours'] * ($item['rate'] ?? 0),
-                ]);
+            // Save invoice items
+            foreach ($normalizedItems as $item) {
+                InvoiceItem::create(array_merge($item, ['invoice_id' => $invoice->id]));
             }
-            
 
             DB::commit();
-
             return redirect()->route('invoices.index')->with('success', 'Invoice created successfully!');
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->withErrors(['error' => 'Something went wrong: ' . $e->getMessage()]);
         }
     }
+
+
 
     public function markPaid($id)
     {
@@ -131,19 +142,41 @@ class InvoiceController extends Controller
         try {
             $invoice = Invoice::findOrFail($id);
 
-            // Ensure the invoice belongs to the authenticated user
             if ($invoice->user_id != Auth::id()) {
                 return redirect()->route('invoices.index')->with('error', 'You are not authorized to update this invoice.');
             }
 
             $items = $request->input('items');
 
-            // Calculate subtotal
-            $subTotal = collect($items)->sum(function ($item) {
-                return $item['total_hours'] * ($item['rate'] ?? 0);
+            $normalizedItems = collect($items)->map(function ($item) {
+                $hasRateAndHours = isset($item['rate'], $item['total_hours']) &&
+                                is_numeric($item['rate']) &&
+                                is_numeric($item['total_hours']);
+
+                $amount = null;
+
+                if (isset($item['amount']) && is_numeric($item['amount'])) {
+                    $amount = floatval($item['amount']);
+                } elseif ($hasRateAndHours) {
+                    $amount = floatval($item['rate']) * floatval($item['total_hours']);
+                } else {
+                    $amount = 0; // fallback if nothing provided
+                }
+
+                return [
+                    'name'         => $item['name'] ?? '-',
+                    'description'  => $item['description'] ?? '-',
+                    'date'         => $item['date'] ?? null,
+                    'start_time'   => !empty($item['start_time']) ? $item['start_time'] . ':00' : null,
+                    'end_time'     => !empty($item['end_time']) ? $item['end_time'] . ':00' : null,
+                    'total_hours'  => $item['total_hours'] ?? null,
+                    'rate'         => $item['rate'] ?? null,
+                    'amount'       => $amount,
+                ];
             });
 
-            // Calculate tax
+            // Calculate totals
+            $subTotal = $normalizedItems->sum('amount');
             $taxRate = $request->input('tax_rate', 0);
             $taxAmount = ($taxRate / 100) * $subTotal;
             $total = $subTotal + $taxAmount;
@@ -160,35 +193,24 @@ class InvoiceController extends Controller
                 'tax_rate'     => $taxRate,
                 'tax_amount'   => $taxAmount,
                 'total'        => $total,
-                'status'       => $invoice->status,  // status remains unchanged
+                'status'       => $invoice->status,
                 'note'         => $request->note,
             ]);
 
-            // Delete existing items and add updated ones
+            // Replace items
             $invoice->items()->delete();
 
-            foreach ($items as $item) {
-               
-                InvoiceItem::create([
-                    'invoice_id'  => $invoice->id,
-                    'name'        => $item['name'] ?? null,
-                    'description' => $item['description'],
-                    'date'        => $item['date'] ?? null,
-                    'start_time' => $item['start_time'] ? $item['start_time'] . ':00' : null,
-                    'end_time'   => $item['end_time']   ? $item['end_time'] . ':00' : null,
-                    'total_hours' => $item['total_hours'],
-                    'rate'        => $item['rate'] ?? 0,
-                    'amount'      => $item['total_hours'] * ($item['rate'] ?? 0),
-                ]);
+            foreach ($normalizedItems as $item) {
+                InvoiceItem::create(array_merge($item, ['invoice_id' => $invoice->id]));
             }
-            
 
             return redirect()->route('invoices.index')->with('success', 'Invoice updated successfully!');
-        }
-        catch (\Exception $e) {
+        } catch (\Exception $e) {
             return back()->withErrors(['error' => 'Something went wrong: ' . $e->getMessage()]);
         }
     }
+
+
 
     public function generatePDF($id)
     {

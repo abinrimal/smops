@@ -73,7 +73,13 @@
     </div>
 
     <!-- Computer and Time Period Fields -->
-    <p><strong>Period:</strong> {{ $invoice->period_from }} to {{ $invoice->period_to }}</p>
+<p><strong>Period:</strong> 
+    @if($invoice->period_from && $invoice->period_to)
+        {{ \Carbon\Carbon::parse($invoice->period_from)->format('Y-m-d') }} to {{ \Carbon\Carbon::parse($invoice->period_to)->format('Y-m-d') }}
+    @else
+        -
+    @endif
+</p>
 
     <!-- Table for Invoice Items -->
     <table>
@@ -92,15 +98,52 @@
         <tbody>
             @foreach ($invoice->items as $item)
                 <tr>
-                    <td>{{ $item->description }}</td>
-                    <td>{{ $item->name }}</td>
-                    <td>{{ \Carbon\Carbon::parse($item->date)->format('Y-m-d') }}</td>
-                    <td>{{ \Carbon\Carbon::parse($item->start_time)->format('H:i') }}</td>
-                    <td>{{ \Carbon\Carbon::parse($item->end_time)->format('H:i') }}</td>
-                    <td>{{ $item->total_hours }}</td>
-                    <td class="amount-right">{{ $item->rate }}</td>
-                    <td class="amount-right">$ {{ number_format($item->amount, 2) }}</td>
-                </tr>
+                <td>{{ $item->description }}</td>
+                <td>{{ $item->name }}</td>
+                <td>
+                    @if($item->date)
+                        {{ \Carbon\Carbon::parse($item->date)->format('Y-m-d') }}
+                    @else
+                        -
+                    @endif
+                </td>
+                <td>
+                    @if($item->start_time)
+                        {{ \Carbon\Carbon::parse($item->start_time)->format('H:i') }}
+                    @else
+                        -
+                    @endif
+                </td>
+                <td>
+                    @if($item->end_time)
+                        {{ \Carbon\Carbon::parse($item->end_time)->format('H:i') }}
+                    @else
+                        -
+                    @endif
+                </td>
+                <td>
+                    @if($item->total_hours)
+                        {{ $item->total_hours }}
+                    @else
+                        -
+                    @endif
+                </td>
+                <td class="amount-right">
+                    @if($item->rate)
+                        {{ $item->rate }}
+                    @else
+                        -
+                    @endif
+                </td>
+                <td class="amount-right">
+                    @if($item->amount)
+                        $ {{ number_format($item->amount, 2) }}
+                    @else
+                        $ 0.00
+                    @endif
+                </td>
+            </tr>
+
             @endforeach
             <tr>
                 <td class="no-border" colspan="7" style="text-align: right;"><strong>Sub Total:</strong></td>
