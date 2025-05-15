@@ -74,7 +74,7 @@
                         <td>
                             <a target="_blank" href="{{ route('invoices.pdf', $invoice->id) }}" class="btn btn-sm btn-outline-primary">PDF</a>
                             <a href="{{ route('invoices.edit', $invoice->id) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
-                            <button class="btn btn-sm btn-danger mt-1" wire:click="delete({{ $invoice->id }})">Delete</button>
+                            <button class="btn btn-sm btn-danger mt-1" wire:click="promptDelete({{ $invoice->id }})">Delete</button>
                             <button class="btn btn-sm btn-success mt-1" wire:click="markAsPaid({{ $invoice->id }})">Mark as Paid</button>
                         </td>
                     </tr>
@@ -100,7 +100,7 @@
     </div>
 
     {{-- Delete Confirmation Modal --}}
-    <div wire:ignore.self class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteConfirmLabel" aria-hidden="true">
+    <div wire:ignore.self class="modal fade" id="deleteConfirmModal" tabindex="-1">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
@@ -118,19 +118,25 @@
         </div>
     </div>
 
+
 </div>
 
 {{-- Modal Events --}}
 @push('scripts')
 <script>
-    window.addEventListener('show-delete-modal', () => {
-        let modal = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
-        modal.show();
-    });
+    document.addEventListener('livewire:init', () => {
+        window.Livewire.on('show-delete-modal', () => {
+            let modal = new bootstrap.Modal(document.getElementById('deleteConfirmModal'));
+            modal.show();
+        });
 
-    window.addEventListener('hide-delete-modal', () => {
-        let modal = bootstrap.Modal.getInstance(document.getElementById('deleteConfirmModal'));
-        modal.hide();
+        window.Livewire.on('hide-delete-modal', () => {
+            let modal = bootstrap.Modal.getInstance(document.getElementById('deleteConfirmModal'));
+            if (modal) modal.hide();
+        });
     });
 </script>
 @endpush
+
+
+

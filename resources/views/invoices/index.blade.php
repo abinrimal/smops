@@ -2,4 +2,5 @@
 
 @section('content')
     @livewire('invoices-table')
+    
 @endsection

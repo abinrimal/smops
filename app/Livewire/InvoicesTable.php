@@ -14,15 +14,27 @@ class InvoicesTable extends Component
     public $filterStatus = '';
     public $selectedInvoices = [];
 
+    public $invoiceToDelete = null; // Add this
+
     public function applyFilter()
     {
         $this->resetPage();
     }
 
-    public function delete($id)
+    public function promptDelete($id)
     {
-        Invoice::findOrFail($id)->delete();
+        $this->invoiceToDelete = $id;
+        $this->dispatch('show-delete-modal');
+    }
+
+    public function confirmDelete()
+    {
+        Invoice::findOrFail($this->invoiceToDelete)->delete();
+        $this->invoiceToDelete = null;
+
         session()->flash('message', 'Invoice deleted successfully.');
+
+        $this->dispatch('hide-delete-modal');
     }
 
     public function markAsPaid($id)
@@ -50,3 +62,4 @@ class InvoicesTable extends Component
         return view('livewire.invoices-table', compact('invoices'));
     }
 }
+

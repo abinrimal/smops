@@ -20,6 +20,9 @@
 
     <!-- Vite -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+    @stack('scripts')
+    @livewireStyles
+
 
 </head>
 <body>
@@ -95,6 +98,9 @@
             @yield('content')
         </main>
     </div>
+    
+    <!-- Bootstrap JS (needs Popper too) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-...your-integrity-key..." crossorigin="anonymous"></script>
+    @livewireScripts
 </body>
 </html>
-@livewireScripts
