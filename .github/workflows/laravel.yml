@@ -12,13 +12,6 @@ jobs:
     - name: ⬇️ Checkout repository
       uses: actions/checkout@v4
 
-    - name: Setup Laravel Environment for CI
-      run: |
-        echo "APP_ENV=local" > .env
-        echo "APP_KEY=$(php artisan key:generate --show)" >> .env
-        echo "DB_CONNECTION=sqlite" >> .env
-        echo "DB_DATABASE=:memory:" >> .env
-
     - name: ⚙️ Setup PHP
       uses: shivammathur/setup-php@v2
       with:
@@ -34,7 +27,7 @@ jobs:
         php artisan config:clear
         php artisan route:clear
         php artisan view:clear
-        php artisan cache:clear
+        # Removed 'php artisan cache:clear' to prevent SQLite DB error
         php artisan config:cache
         php artisan route:cache
         php artisan view:cache
