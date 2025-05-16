@@ -12,6 +12,13 @@ jobs:
     - name: ⬇️ Checkout repository
       uses: actions/checkout@v4
 
+    - name: Setup Laravel Environment for CI
+      run: |
+        echo "APP_ENV=local" > .env
+        echo "APP_KEY=$(php artisan key:generate --show)" >> .env
+        echo "DB_CONNECTION=sqlite" >> .env
+        echo "DB_DATABASE=:memory:" >> .env
+
     - name: ⚙️ Setup PHP
       uses: shivammathur/setup-php@v2
       with:
