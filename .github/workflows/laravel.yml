@@ -50,8 +50,9 @@ jobs:
         rm -rf .github
         rm -f .env
 
-    - name: 🔸  Debugging Deployment by Uploading a Dummy File
-      run: echo "🚀 Deployment Successful: $(date)" > deploy_check.txt
+    - name: 🔸 Debugging Deployment by Uploading a Dummy File
+      run: |
+        echo "🚀 Deployment Successful: $(date)" > deploy_check.txt
 
     - name: 📂 Deploy to cPanel via FTP
       uses: SamKirkland/FTP-Deploy-Action@v4.3.4
