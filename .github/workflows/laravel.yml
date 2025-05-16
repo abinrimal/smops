@@ -22,14 +22,15 @@ jobs:
     - name: 📦 Install PHP dependencies
       run: composer install --optimize-autoloader --no-interaction
 
-    - name: ⚙️ Set Environment to Local
+    - name: ♻️ Clear & Optimize Laravel Cache
       run: |
-        echo "APP_ENV=local" >> .env
-
-    - name: ⚙️ Generate Auth Scaffolding (if not production)
-      run: |
-        php artisan ui bootstrap --auth
-        php artisan migrate
+        php artisan config:clear
+        php artisan route:clear
+        php artisan view:clear
+        php artisan cache:clear
+        php artisan config:cache
+        php artisan route:cache
+        php artisan view:cache
 
     - name: 🔐 Setup Node.js
       uses: actions/setup-node@v3
@@ -49,12 +50,14 @@ jobs:
         rm -rf .github
         rm -f .env
 
+    - name: 🔸  Debugging Deployment by Uploading a Dummy File
+      run: echo "🚀 Deployment Successful: $(date)" > deploy_check.txt
+
     - name: 📂 Deploy to cPanel via FTP
       uses: SamKirkland/FTP-Deploy-Action@v4.3.4
       with:
-        server: ${{ secrets.FTP_SERVER }}           # FTP server address
-        username: ${{ secrets.FTP_USERNAME }}       # FTP username
-        password: ${{ secrets.FTP_PASSWORD }}       # FTP password
-        local-dir: ./                               # Local directory to deploy (current directory)
+        server: ${{ secrets.FTP_SERVER }}
+        username: ${{ secrets.FTP_USERNAME }}
+        password: ${{ secrets.FTP_PASSWORD }}
+        local-dir: ./
         server-dir: home/lipilabs/public_html/invoice/
-
