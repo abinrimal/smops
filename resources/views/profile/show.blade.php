@@ -1,46 +1,55 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container">
-    <h1>User Profile</h1>
+<div class="container py-4">
+    <h1 class="mb-4">User Profile</h1>
 
-    <div class="row">
-        <!-- Profile Details -->
+    <div class="row g-4">
+        <!-- Company Information -->
         <div class="col-md-8">
-            <div class="card mb-3">
-                <div class="card-header">
-                    <h4>Company Information</h4>
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4><i class="bi bi-building"></i> Company Information</h4>
                 </div>
                 <div class="card-body">
                     <p><strong>Company Name:</strong> {{ $userProfile->company_name ?? 'N/A' }}</p>
                     <p><strong>ABN:</strong> {{ $userProfile->abn ?? 'N/A' }}</p>
                     <p><strong>Phone:</strong> {{ $userProfile->phone ?? 'N/A' }}</p>
                     <p><strong>Email:</strong> {{ $userProfile->email ?? 'N/A' }}</p>
-                    <p><strong>Website:</strong> {{ $userProfile->website ?? 'N/A' }}</p>
+                    <p><strong>Website:</strong> 
+                        @if($userProfile->website)
+                            <a href="{{ $userProfile->website }}" target="_blank" class="text-decoration-none">
+                                {{ $userProfile->website }}
+                            </a>
+                        @else
+                            N/A
+                        @endif
+                    </p>
                 </div>
             </div>
         </div>
 
         <!-- Profile Logo -->
         <div class="col-md-4 text-center">
-            <div class="card">
-                <div class="card-body">
+            <div class="card shadow-sm">
+                <div class="card-body d-flex flex-column align-items-center justify-content-center">
                     @if ($userProfile->logo)
-                        <img src="{{ Storage::url($userProfile->logo) }}" alt="Logo" class="img-fluid" style="max-height: 200px;">
+                        <img src="{{ Storage::url($userProfile->logo) }}" alt="Logo" class="img-fluid rounded mb-3" style="max-height: 200px;">
                     @else
-                        <img src="{{ asset('default-logo.png') }}" alt="Default Logo" class="img-fluid" style="max-height: 200px;">
+                        <img src="{{ asset('default-logo.png') }}" alt="Default Logo" class="img-fluid rounded mb-3" style="max-height: 200px;">
                     @endif
+                    <small class="text-muted">Company Logo</small>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="row mt-4">
+    <div class="row g-4 mt-1">
         <!-- Account Information -->
         <div class="col-md-6">
-            <div class="card mb-3">
-                <div class="card-header">
-                    <h4>Account Information</h4>
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary text-white">
+                    <h4><i class="bi bi-wallet2"></i> Account Information</h4>
                 </div>
                 <div class="card-body">
                     <p><strong>Account Name:</strong> {{ $userProfile->account_name ?? 'N/A' }}</p>
@@ -52,6 +61,10 @@
         </div>
     </div>
 
-    <a href="{{ route('profile.edit') }}" class="btn btn-primary">Edit Profile</a>
+    <div class="mt-4">
+        <a href="{{ route('profile.edit') }}" class="btn btn-primary btn-lg">
+            <i class="bi bi-pencil-square"></i> Edit Profile
+        </a>
+    </div>
 </div>
 @endsection
