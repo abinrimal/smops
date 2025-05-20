@@ -1,4 +1,3 @@
-@livewireStyles
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -13,17 +12,17 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
-    
-    <style>
-        @yield('style')
-    </style>
+
+    @livewireStyles
 
     <!-- Vite -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+
     @stack('scripts')
-    @livewireStyles
 
-
+    <style>
+        @yield('style')
+    </style>
 </head>
 <body>
     <div id="app">
@@ -98,9 +97,13 @@
             @yield('content')
         </main>
     </div>
-    
-    <!-- Bootstrap JS (needs Popper too) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-...your-integrity-key..." crossorigin="anonymous"></script>
+
+    <!-- Bootstrap JS (correct integrity value) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+
     @livewireScripts
 </body>
 </html>
