@@ -14,8 +14,10 @@ class InvoiceController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Invoice::query()->with('client');
-
+        $query = Invoice::query()
+            ->with('client')
+            ->where('user_id', Auth::id()); // 👈 Filter by logged-in user
+    
         if ($request->search) {
             $query->where('invoice_no', 'like', '%' . $request->search . '%');
         }
