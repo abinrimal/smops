@@ -5,6 +5,8 @@ namespace App\Livewire;
 use Livewire\Component;
 use Livewire\WithPagination;
 use App\Models\Invoice;
+use Illuminate\Support\Facades\Auth;
+
 
 class InvoicesTable extends Component
 {
@@ -28,27 +30,39 @@ class InvoicesTable extends Component
 
     }
 
-    public function confirmDelete()
+   public function confirmDelete()
     {
-        Invoice::findOrFail($this->invoiceToDelete)->delete();
+        $invoice = Invoice::where('id', $this->invoiceToDelete)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
+
+        $invoice->delete();
         $this->invoiceToDelete = null;
 
         session()->flash('message', 'Invoice deleted successfully.');
-
         $this->dispatchBrowserEvent('hide-delete-modal');
     }
 
+
     public function markAsPaid($id)
     {
-        $invoice = Invoice::findOrFail($id);
+        $invoice = Invoice::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->firstOrFail();
+
         $invoice->status = 'paid';
         $invoice->save();
+
         session()->flash('message', 'Invoice marked as paid.');
     }
 
+
     public function bulkDelete()
     {
-        Invoice::whereIn('id', $this->selectedInvoices)->delete();
+        Invoice::whereIn('id', $this->selectedInvoices)
+            ->where('user_id', Auth::id())
+            ->delete();
+
         $this->selectedInvoices = [];
         session()->flash('message', 'Selected invoices deleted.');
     }
@@ -56,11 +70,13 @@ class InvoicesTable extends Component
     public function render()
     {
         $invoices = Invoice::with('client')
+            ->where('user_id', Auth::id()) // Only fetch invoices of logged-in user
             ->when($this->filterStatus, fn($query) => $query->where('status', $this->filterStatus))
             ->latest()
             ->paginate($this->perPage);
 
         return view('livewire.invoices-table', compact('invoices'));
     }
+
 }
 

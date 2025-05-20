@@ -27,7 +27,6 @@ class InvoiceController extends Controller
         }
     
         $invoices = $query->orderBy('id', 'desc')->paginate(10);
-    
         return view('invoices.index', compact('invoices'));
     }
 
