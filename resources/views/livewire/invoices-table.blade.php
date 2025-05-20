@@ -96,7 +96,7 @@
 
     {{-- Pagination --}}
     <div class="mt-4">
-        {{ $invoices->links() }}
+        {{ $invoices->links('pagination::bootstrap-5') }}
     </div>
 
     {{-- Delete Confirmation Modal --}}
@@ -123,6 +123,12 @@
 
 {{-- Modal Events --}}
 @push('scripts')
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap JS Bundle (includes Popper and Modal) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 <script>
     document.addEventListener('livewire:init', () => {
         window.Livewire.on('show-delete-modal', () => {
@@ -137,6 +143,7 @@
     });
 </script>
 @endpush
+
 
 
 
