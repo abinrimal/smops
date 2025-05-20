@@ -26,9 +26,9 @@ class InvoicesTable extends Component
     public function promptDelete($id)
     {
         $this->invoiceToDelete = $id;
-        $this->$this->dispatchBrowserEvent('show-delete-modal');
-
+        $this->dispatch('show-delete-modal');
     }
+
 
    public function confirmDelete()
     {
@@ -40,7 +40,7 @@ class InvoicesTable extends Component
         $this->invoiceToDelete = null;
 
         session()->flash('message', 'Invoice deleted successfully.');
-        $this->dispatchBrowserEvent('hide-delete-modal');
+        $this->dispatch('hide-delete-modal');
     }
 
 

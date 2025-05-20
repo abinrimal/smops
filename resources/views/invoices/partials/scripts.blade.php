@@ -1,4 +1,25 @@
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
 <script>
+    $(function() {
+        $("#client_name").autocomplete({
+            source: "{{ route('clients.search') }}",
+            minLength: 2,
+            select: function(event, ui) {
+                // Fill hidden client_id
+                $("#client_id").val(ui.item.id);
+
+                // Fill client details below
+                $("#client-abn").text(ui.item.abn);
+                $("#client-address").text(ui.item.address);
+                $("#client-phone").text(ui.item.phone);
+                $("#client-email").text(ui.item.email);
+                $("#client-details").show();
+            }
+        });
+    });
+
        //Function to update total hours and amount for each item
         function updateItemDetails(index) {
             const startTime = document.querySelector(`input[name="items[${index}][start_time]"]`).value;
@@ -54,14 +75,14 @@
                 const index = document.querySelectorAll('.item-row').length;
                 const newItemRow = `
                     <tr class="item-row mb-10" id="item-${index}">
-                        <td><input type="text" name="items[${index}][description]"  class="form-input w-full bottom-boder" placeholder="Description"></td>
-                        <td><input type="text" name="items[${index}][name]" class="form-input w-48 bottom-boder" placeholder="Name"></td>
-                        <td><input type="date" name="items[${index}][date]" class="form-input w-48"></td>
-                        <td><input type="time" name="items[${index}][start_time]" class="form-input w-32" onchange="updateItemDetails(${index})"></td>
-                        <td><input type="time" name="items[${index}][end_time]" class="form-input w-32" onchange="updateItemDetails(${index})"></td>
-                        <td><input type="number" name="items[${index}][total_hours]" step="0.01" class="form-input w-32 bottom-boder" placeholder="Total Hours" onchange="updateItemDetails(${index})"></td>
-                        <td><input type="number" name="items[${index}][rate]" step="0.01" class="form-input w-32" placeholder="Rate" onchange="updateItemDetails(${index})"></td>
-                        <td><input type="number" name="items[${index}][amount]" step="0.01" class="form-input w-32" placeholder="Amount" onchange="updateInvoiceTotals()" ></td>
+                        <td><input type="text" name="items[${index}][description]"  class="form-control bottom-boder" placeholder="Description"></td>
+                        <td><input type="text" name="items[${index}][name]" class="form-control bottom-boder" placeholder="Name"></td>
+                        <td><input type="date" name="items[${index}][date]" class="form-control bottom-boder"></td>
+                        <td><input type="time" name="items[${index}][start_time]" class="form-control" onchange="updateItemDetails(${index})"></td>
+                        <td><input type="time" name="items[${index}][end_time]" class="form-control" onchange="updateItemDetails(${index})"></td>
+                        <td><input type="number" name="items[${index}][total_hours]" step="0.01" class="form-control bottom-boder" placeholder="Total Hours" onchange="updateItemDetails(${index})"></td>
+                        <td><input type="number" name="items[${index}][rate]" step="0.01" class="form-control" placeholder="Rate" onchange="updateItemDetails(${index})"></td>
+                        <td><input type="number" name="items[${index}][amount]" step="0.01" class="form-control" placeholder="Amount" onchange="updateInvoiceTotals()" ></td>
                         <td><button type="button" class="remove-item btn btn-sm btn-danger" data-index="${index}">Remove</button></td>
                     </tr>
                 `;

@@ -27,19 +27,19 @@
         </div>
         <div class="col-md-3">
             <div class="card shadow-sm rounded-4 text-center p-4">
-                <h6 class="text-muted">Active Invoices</h6>
+                <h6 class="text-muted">Paid Invoices</h6>
                 <h2 class="fw-bold text-success">14</h2>
             </div>
         </div>
         <div class="col-md-3">
             <div class="card shadow-sm rounded-4 text-center p-4">
-                <h6 class="text-muted">Pending Tasks</h6>
+                <h6 class="text-muted">Unpaid Invoices</h6>
                 <h2 class="fw-bold text-warning">8</h2>
             </div>
         </div>
         <div class="col-md-3">
             <div class="card shadow-sm rounded-4 text-center p-4">
-                <h6 class="text-muted">Support Tickets</h6>
+                <h6 class="text-muted">Attached Receipts</h6>
                 <h2 class="fw-bold text-danger">2</h2>
             </div>
         </div>
@@ -70,7 +70,7 @@
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item">🔔 New client registered</li>
                         <li class="list-group-item">📄 Invoice #1024 sent</li>
-                        <li class="list-group-item">⏳ Task deadline approaching</li>
+                        <li class="list-group-item">⏳ #122 Unpaid Invoice</li>
                         <li class="list-group-item">✅ Profile updated successfully</li>
                     </ul>
                 </div>
@@ -83,9 +83,9 @@
                 <div class="card-body">
                     <ul class="list-unstyled mb-0">
                         <li class="mb-2">🧾 Invoice #1023 created for Acme Corp</li>
-                        <li class="mb-2">👤 John Doe updated his profile</li>
-                        <li class="mb-2">📌 Task "Clean Office HQ" marked completed</li>
-                        <li class="mb-2">🚨 Ticket #784 resolved</li>
+                        <li class="mb-2">👤 John Doe updated  profile</li>
+                        <li class="mb-2">📌 #122 Invoice marked Paid</li>
+                        <li class="mb-2">🚨 Invoice #784 Due</li>
                     </ul>
                 </div>
             </div>
@@ -103,7 +103,7 @@
             labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
             datasets: [
                 {
-                    label: 'Tasks Completed',
+                    label: 'Total Clients',
                     data: [5, 8, 6, 10, 7],
                     borderColor: '#0d6efd',
                     backgroundColor: 'rgba(13, 110, 253, 0.1)',
@@ -127,7 +127,7 @@
                     fill: true
                 },
                 {
-                    label: 'Due Invoices',
+                    label: 'Unpaid Invoices',
                     data: [5, 5, 4, 5, 4],
                     borderColor: '#dc3545',  // red
                     backgroundColor: 'rgba(220, 53, 69, 0.1)',

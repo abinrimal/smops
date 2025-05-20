@@ -13,6 +13,7 @@ Route::get('/', function () {
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/clients/search', [ClientController::class, 'search'])->name('clients.search');
 
 
 Route::middleware('auth')->group(function () {

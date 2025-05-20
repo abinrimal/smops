@@ -119,4 +119,31 @@ class ClientController extends Controller
         return response()->json($client);
     }
 
+    public function search(Request $request)
+    {
+        $term = $request->get('term');
+
+        $clients = Client::where('company', 'LIKE', "%{$term}%")
+            ->orWhere('abn', 'LIKE', "%{$term}%")
+            ->limit(10)
+            ->get();
+
+        // Format data for autocomplete
+        $results = [];
+
+        foreach ($clients as $client) {
+            $results[] = [
+                'id' => $client->id,
+                'label' => $client->company, // shown in suggestions
+                'value' => $client->company, // put in input when selected
+                'abn' => $client->abn,
+                'address' => $client->address,
+                'phone' => $client->phone,
+                'email' => $client->email,
+            ];
+        }
+
+        return response()->json($results);
+    }
+
 }

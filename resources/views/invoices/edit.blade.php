@@ -26,17 +26,21 @@
                 <p><strong>Address:</strong> {{ Auth::user()->profile->address ?? 'N/A' }}</p>
             </div>
 
+           {{-- Client Input & Details --}}
             <div class="col-md-4">
-                <p class="fw-bold mb-2">To:</p>
-                <select name="client_id" id="client_id" required class="form-control">
-                    <option value="">Select Client</option>
-                    @foreach ($clients as $client)
-                        <option value="{{ $client->id }}" {{ $invoice->client_id == $client->id ? 'selected' : '' }}>
-                            {{ $client->company }}
-                        </option>
-                    @endforeach
-                </select>
+                <label for="client_name" class="fw-bold mb-2">Client</label>
+                <input type="text" id="client_name" class="form-control mb-2" placeholder="Type client name"
+                    value="{{ $invoice->client->company ?? '' }}" autocomplete="off">
+                <input type="hidden" name="client_id" id="client_id" value="{{ $invoice->client_id }}">
+
+                <div id="client-details" class="mt-3" @if(!$invoice->client) style="display:none;" @endif>
+                    <p><strong>ABN:</strong> <span id="client-abn">{{ $invoice->client->abn ?? '' }}</span></p>
+                    <p><strong>Address:</strong> <span id="client-address">{{ $invoice->client->address ?? '' }}</span></p>
+                    <p><strong>Phone:</strong> <span id="client-phone">{{ $invoice->client->phone ?? '' }}</span></p>
+                    <p><strong>Email:</strong> <span id="client-email">{{ $invoice->client->email ?? '' }}</span></p>
+                </div>
             </div>
+
 
             <div class="col-md-4 d-flex justify-content-end align-items-start ms-auto">
                 @if(Auth::user()->profile->logo)
@@ -50,33 +54,46 @@
             </div>
         </div>
 
+        {{-- Invoice Info --}}
         <div class="mb-4">
-            <label>Invoice No. :</label>
-            <input type="text" name="invoice_no" value="{{ old('invoice_no', $invoice->invoice_no) }}" required class="form-input w-full bottom-boder">
+            <label for="invoice_no">Invoice No. :</label>
+            <input type="text" name="invoice_no" id="invoice_no" value="{{ old('invoice_no', $invoice->invoice_no) }}" required class="form-control bottom-boder">
         </div>
 
-        <div class="mb-4">
-            <label>Invoice Date :</label>
-            <input type="date" name="invoice_date" value="{{ old('invoice_date', $invoice->invoice_date ? \Carbon\Carbon::parse($invoice->invoice_date)->format('Y-m-d') : '') }}" class="form-input w-full bottom-boder">
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <label for="invoice_date">Invoice Date :</label>
+                <input type="date" name="invoice_date" id="invoice_date"
+                    value="{{ old('invoice_date', $invoice->invoice_date ? \Carbon\Carbon::parse($invoice->invoice_date)->format('Y-m-d') : '') }}"
+                    class="form-control bottom-boder">
+            </div>
+            <div class="col-md-4">
+                <label for="due_date">Due Date :</label>
+                <input type="date" name="due_date" id="due_date"
+                    value="{{ old('due_date', $invoice->due_date ? \Carbon\Carbon::parse($invoice->due_date)->format('Y-m-d') : '') }}"
+                    class="form-control bottom-boder">
+            </div>
+            <div class="col-md-4">
+                <label>Time Period :</label>
+                <div class="d-flex gap-2">
+                    <input type="date" name="period_from"
+                        value="{{ old('period_from', $invoice->period_from) }}"
+                        class="form-control bottom-boder">
+                    <span class="align-self-center">to</span>
+                    <input type="date" name="period_to"
+                        value="{{ old('period_to', $invoice->period_to) }}"
+                        class="form-control bottom-boder">
+                </div>
+            </div>
         </div>
 
-        <div class="mb-4">
-            <label>Due Date :</label>
-            <input type="date" name="due_date" value="{{ old('due_date', $invoice->due_date ? \Carbon\Carbon::parse($invoice->due_date)->format('Y-m-d') : '') }}" class="form-input w-full bottom-boder">
-        </div>
+        <hr class="my-5">
 
-        <div class="mb-4">
-            <label>Time Period :</label>
-            <input type="date" name="period_from" value="{{ old('period_from', $invoice->period_from) }}" class="form-input w-full bottom-boder"> to 
-            <input type="date" name="period_to" value="{{ old('period_to', $invoice->period_to) }}" class="form-input w-full bottom-boder">
-        </div>
-
-        <hr class="my-6">
 
         <h3 class="font-bold mb-2">Invoice Items</h3>
 
-        <table class="w-full table-auto border-collapse mb-6">
-            <thead>
+        <table class="table table-bordered mb-4">
+            <thead class="table-light">
                 <tr>
                     <th class="px-4 py-2">Description</th>
                     <th class="px-4 py-2">Name</th>
@@ -92,23 +109,23 @@
             <tbody id="items-wrapper">
                 @foreach ($invoice->items as $index => $item)
                 <tr class="item-row mb-10" id="item-{{ $index }}">
-                    <td><input type="text" name="items[{{ $index }}][description]" value="{{ $item->description }}" class="form-input w-full bottom-boder"></td>
-                    <td><input type="text" name="items[{{ $index }}][name]" value="{{ $item->name }}" class="form-input w-48 bottom-boder"></td>
-                    <td><input type="date" name="items[{{ $index }}][date]" value="{{ $item->date }}" class="form-input w-48 bottom-boder"></td>
+                    <td><input type="text" name="items[{{ $index }}][description]" value="{{ $item->description }}" class="form-control bottom-boder"></td>
+                    <td><input type="text" name="items[{{ $index }}][name]" value="{{ $item->name }}" class="form-control bottom-boder"></td>
+                    <td><input type="date" name="items[{{ $index }}][date]" value="{{ $item->date }}" class="form-control bottom-boder"></td>
                   <td>
                         <input type="time" name="items[{{ $index }}][start_time]" 
                             value="{{ $item->start_time ? \Carbon\Carbon::parse($item->start_time)->format('H:i') : '' }}" 
-                            class="form-input w-32" onchange="updateItemDetails({{ $index }})">
+                            class="form-control" onchange="updateItemDetails({{ $index }})">
                     </td>
                     <td>
                         <input type="time" name="items[{{ $index }}][end_time]" 
                             value="{{ $item->end_time ? \Carbon\Carbon::parse($item->end_time)->format('H:i') : '' }}" 
-                            class="form-input w-32" onchange="updateItemDetails({{ $index }})">
+                            class="form-control" onchange="updateItemDetails({{ $index }})">
                     </td>
 
-                    <td><input type="number" name="items[{{ $index }}][total_hours]" value="{{ $item->total_hours }}" step="0.01" class="form-input w-32 bottom-boder" oninput="updateItemDetails({{ $index }})"></td>
-                    <td><input type="number" name="items[{{ $index }}][rate]" value="{{ $item->rate }}" step="0.01" class="form-input w-32" onchange="updateItemDetails({{ $index }})"></td>
-                    <td><input type="number" name="items[{{ $index }}][amount]" value="{{ $item->amount }}" step="0.01" class="form-input w-32" onchange="updateInvoiceTotals()"></td>
+                    <td><input type="number" name="items[{{ $index }}][total_hours]" value="{{ $item->total_hours }}" step="0.01" class="form-control bottom-boder" oninput="updateItemDetails({{ $index }})"></td>
+                    <td><input type="number" name="items[{{ $index }}][rate]" value="{{ $item->rate }}" step="0.01" class="form-control" onchange="updateItemDetails({{ $index }})"></td>
+                    <td><input type="number" name="items[{{ $index }}][amount]" value="{{ $item->amount }}" step="0.01" class="form-control" onchange="updateInvoiceTotals()"></td>
                     <td><button type="button" class="remove-item btn btn-sm btn-danger" data-index="{{ $index }}">Remove</button></td>
                 </tr>
                 @endforeach
@@ -119,30 +136,32 @@
 
         <hr class="my-6">
 
-        <div class="mb-4">
-            <label>Subtotal</label>
-            <input type="text" id="sub-total" value="{{ old('sub_total', $invoice->sub_total) }}" class="form-input w-full" readonly>
+        {{-- Totals --}}
+        <div class="mb-3">
+            <label for="sub-total">Subtotal</label>
+            <input type="text" id="sub-total" name="sub_total" value="{{ old('sub_total', $invoice->sub_total) }}" class="form-control" readonly>
+        </div>
+
+        <div class="mb-3">
+            <label for="tax_rate">GST (%)</label>
+            <input type="number" name="tax_rate" id="tax_rate" value="{{ old('tax_rate', $invoice->tax_rate ?? 10) }}" class="form-control" step="0.01">
+        </div>
+
+        <div class="mb-3">
+            <label for="tax-amount">GST Amount</label>
+            <input type="text" id="tax-amount" name="tax_amount" value="{{ old('tax_amount', $invoice->tax_amount) }}" class="form-control" readonly>
         </div>
 
         <div class="mb-4">
-            <label>GST(%)</label>
-            <input type="number" name="tax_rate" value="{{ old('tax_rate', $invoice->tax_rate ?? 10) }}" class="form-input w-full" step="0.01">
+            <label for="total">Total</label>
+            <input type="text" id="total" name="total" value="{{ old('total', $invoice->total) }}" class="form-control" readonly>
         </div>
 
         <div class="mb-4">
-            <label>GST Amount</label>
-            <input type="text" id="tax-amount" value="{{ old('tax_amount', $invoice->tax_amount) }}" class="form-input w-full" readonly>
+            <label for="note">Invoice Note</label>
+            <textarea name="note" id="note" class="form-control" rows="4">{{ old('note', $invoice->note) }}</textarea>
         </div>
 
-        <div class="mb-4">
-            <label>Total</label>
-            <input type="text" id="total" value="{{ old('total', $invoice->total) }}" class="form-input w-full" readonly>
-        </div>
-
-        <div class="mb-4">
-            <label>Invoice Note</label>
-            <textarea name="note" class="form-input w-full" rows="4">{{ old('note', $invoice->note) }}</textarea>
-        </div>
 
         <button type="submit" class="btn btn-primary">Update Invoice</button>
     </form>
