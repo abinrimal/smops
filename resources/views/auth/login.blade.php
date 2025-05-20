@@ -5,7 +5,7 @@
     <div class="col-md-6">
         <div class="card shadow-lg border-0 rounded-4 p-4">
             <div class="text-center mb-4">
-                <img src="{{ asset('images/logo.png') }}" alt="Logo" style="height: 60px;">
+                <img src="{{ asset('images/logo.png') }}" alt="Logo" style="height: 150px;">
                 <h4 class="mt-3">{{ __('Welcome Back') }}</h4>
                 <p class="text-muted">Login to your account</p>
             </div>

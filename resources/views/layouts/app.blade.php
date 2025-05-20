@@ -36,7 +36,7 @@
             transition: all 0.3s ease;
         }
         .smops-logo {
-        max-height: 40px;
+        max-height: 100%;
         width: auto;
     }
     </style>
@@ -50,7 +50,7 @@
                 <ul class="nav flex-column">
                     <li class="nav-item mb-3 px-3">
                         <a class="navbar-brand" href="{{ url('/') }}">
-                            <img src="{{ asset('images/logo.png') }}" alt="SmOps Logo" class="img-fluid" style="max-height: 40px;">
+                            <img src="{{ asset('images/logo.png') }}" alt="SmOps Logo" class="img-fluid" style="max-height: 100%;">
                         </a>
                     </li>
 
@@ -103,7 +103,7 @@
                             <i class="bi bi-list"></i>
                         </button>
                         <span class="navbar-brand d-md-none">
-                            <img src="{{ asset('images/logo.png') }}" alt="SmOps Logo" class="img-fluid" style="max-height: 30px;">
+                            <img src="{{ asset('images/logo.png') }}" alt="SmOps Logo" class="img-fluid" style="max-height: 100%;">
                         </span>
                     </div>
 
