@@ -1,4 +1,4 @@
-name: 🚀 Deploy Laravel App to cPanel
+name:  Deploying Application to cPanel
 
 on:
   push:
@@ -27,7 +27,6 @@ jobs:
         php artisan config:clear
         php artisan route:clear
         php artisan view:clear
-        # Removed 'php artisan cache:clear' to prevent SQLite DB error
         php artisan config:cache
         php artisan route:cache
         php artisan view:cache
@@ -43,7 +42,13 @@ jobs:
     - name: ⚒️ Build Vite assets
       run: npm run build
 
-    - name: 🧹 Remove unneeded files
+    - name: 📁 Ensure required directories exist
+      run: |
+        mkdir -p storage/logs
+        mkdir -p bootstrap/cache
+        touch storage/logs/laravel.log
+
+    - name: 🧹 Clean up unnecessary files
       run: |
         rm -rf node_modules
         rm -rf tests
@@ -60,12 +65,5 @@ jobs:
         server: ${{ secrets.FTP_SERVER }}
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
-    - name: 📂 Deploy to cPanel via FTP
-      uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-      with:
-        server: ${{ secrets.FTP_SERVER }}
-        username: ${{ secrets.FTP_USERNAME }}
-        password: ${{ secrets.FTP_PASSWORD }}
         local-dir: ./
         server-dir: /
-
