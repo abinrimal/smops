@@ -5,6 +5,7 @@ use App\Http\Controllers\InvoiceController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Artisan;
 
 Route::get('/', function () {
     return view('welcome');
@@ -14,6 +15,16 @@ Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/clients/search', [ClientController::class, 'search'])->name('clients.search');
+
+
+Route::get('/fix-storage-link', function () {
+    if (request()->get('key') !== env('STORAGE_LINK_SECRET')) {
+        abort(403, 'Unauthorized');
+    }
+
+    Artisan::call('storage:link');
+    return 'Symlink created (or already exists).';
+});
 
 
 Route::middleware('auth')->group(function () {

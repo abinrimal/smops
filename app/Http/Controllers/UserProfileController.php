@@ -9,7 +9,6 @@ use App\Http\Requests\UpdateUserProfileRequest;
 use App\Models\UserProfile;
 
 
-
 class UserProfileController extends Controller
 {
     
@@ -39,7 +38,7 @@ class UserProfileController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('logo')) {
-            $logoPath = $request->file('logo')->store('logos', 'public');
+            $logoPath = $request->file('logo')->store('public/logos');
             $data['logo'] = $logoPath; 
         }
 
