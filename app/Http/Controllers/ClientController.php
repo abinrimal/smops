@@ -16,6 +16,8 @@ class ClientController extends Controller
      */
     public function index(Request $request)
     {
+        $this->authorize('view client');
+        
         $query = Client::where('user_id', Auth::id());
 
         if ($search = $request->input('search')) {

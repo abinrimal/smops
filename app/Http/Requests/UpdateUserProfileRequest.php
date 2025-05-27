@@ -32,6 +32,7 @@ class UpdateUserProfileRequest extends FormRequest
             'bsb' => 'nullable|regex:/^\d{6}$/',
             'account_number' => 'nullable|string|max:20',
             'pay_id' => 'nullable|string|max:50',
+            'address' => 'nullable|string|max:50',
         ];
     }
 

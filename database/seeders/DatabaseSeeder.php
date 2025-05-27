@@ -5,9 +5,8 @@ namespace Database\Seeders;
 use App\Models\User;
 use App\Models\UserProfile;
 use App\Models\Client;
-
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
 {
@@ -16,20 +15,29 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Create 10 users and for each user, create one profile
-        User::factory(10)->create()->each(function ($user) {
-            // For each user, create one profile with the corresponding user_id
+        // Run roles and permissions first
+        $this->call(RolesAndPermissionsSeeder::class);
+
+        // Create 10 users and for each user, create one profile + 3 clients
+        User::factory(10)->create()->each(function ($user, $index) {
+            // Create user profile
             UserProfile::factory()->create([
                 'user_id' => $user->id,
             ]);
 
             // Create 3 clients for each user
             Client::factory(3)->create([
-                'user_id' => $user->id, // Link multiple clients to the user
+                'user_id' => $user->id,
             ]);
+
+            // Assign a role based on index (just for demo variety)
+            if ($index === 0) {
+                $user->assignRole('admin');
+            } elseif ($index <= 3) {
+                $user->assignRole('account');
+            } else {
+                $user->assignRole('staff');
+            }
         });
-
-        
-
     }
 }

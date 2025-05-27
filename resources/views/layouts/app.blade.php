@@ -71,6 +71,12 @@
                             <i class="bi bi-receipt"></i> Invoices
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('teams*') ? 'active' : '' }}" href="{{ route('teams.index') }}">
+                            <i class="bi bi-people-fill"></i> My Teams
+                        </a>
+                    </li>
+
                     @endauth
                 </ul>
 

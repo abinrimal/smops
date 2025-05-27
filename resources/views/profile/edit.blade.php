@@ -13,6 +13,11 @@
         </ul>
     </div>
     @endif
+    @if(session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
 
     <form action="{{ route('profile.update') }}" method="POST" enctype="multipart/form-data" id="profileForm">
         @csrf
@@ -49,6 +54,11 @@
                     <label for="website" class="form-label">Website</label>
                     <input type="url" name="website" class="form-control" id="website" 
                         value="{{ old('website', $profile->website) }}" placeholder="https://example.com">
+                </div>
+                <div class="mb-3">
+                    <label for="address" class="form-label">Address</label>
+                    <input type="text" name="address" class="form-control" id="address" 
+                        value="{{ old('address', $profile->address) }}" placeholder="217 Miller Street,North Sydney, NSW, Australia">
                 </div>
             </div>
 

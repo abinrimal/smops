@@ -9,76 +9,83 @@ use Barryvdh\DomPDF\PDF;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 
 class InvoiceController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Invoice::query()
-            ->with('client')
-            ->where('user_id', Auth::id()); // 👈 Filter by logged-in user
-    
+        $this->authorize('view invoice');
+
+        $query = Invoice::query()->with('client');
+
+        // Role-based access
+        if (Auth::user()->hasRole('staff')) {
+            $query->where('user_id', Auth::id());
+        }
+
         if ($request->search) {
             $query->where('invoice_no', 'like', '%' . $request->search . '%');
         }
-    
+
         if ($request->status) {
             $query->where('status', $request->status);
         }
-    
+
         $invoices = $query->orderBy('id', 'desc')->paginate(10);
         return view('invoices.index', compact('invoices'));
     }
 
-    
     public function create()
     {
-        
-        $clients = Auth::user()->clients()->get(); // Only user's clients
-        
+        $this->authorize('create invoice');
+
+        $user = Auth::user();
+
+        // Check if profile exists and has required fields filled
+        if (!$user->profile) {
+        return redirect()->route('profile.edit')
+            ->with('error', 'Please complete your profile (e.g., logo and address) before creating an invoice.');
+        }
+
+        $clients = $user->clients()->get();
+
         return view('invoices.create', compact('clients'));
     }
 
-
     public function store(StoreInvoiceRequest $request)
     {
+        $this->authorize('create invoice');
+
         DB::beginTransaction();
 
         try {
             $items = $request->input('items');
-
-            // Prepare and normalize items with valid amounts
             $normalizedItems = collect($items)->map(function ($item) {
                 $hasRateAndHours = isset($item['total_hours'], $item['rate']) &&
-                                is_numeric($item['total_hours']) &&
-                                is_numeric($item['rate']);
+                    is_numeric($item['total_hours']) && is_numeric($item['rate']);
 
-                // Use provided amount if available, otherwise calculate or fallback to 0
                 $amount = isset($item['amount']) && is_numeric($item['amount'])
                     ? floatval($item['amount'])
                     : ($hasRateAndHours ? floatval($item['total_hours']) * floatval($item['rate']) : 0);
 
                 return [
-                    'name'         => $item['name'] ?? '-',
-                    'description'  => $item['description'] ?? '-',
-                    'date'         => $item['date'] ?? null,
-                    'start_time'   => !empty($item['start_time']) ? $item['start_time'] . ':00' : null,
-                    'end_time'     => !empty($item['end_time']) ? $item['end_time'] . ':00' : null,
-                    'total_hours'  => $item['total_hours'] ?? null,
-                    'rate'         => $item['rate'] ?? null,
-                    'amount'       => $amount,
+                    'name'        => $item['name'] ?? '-',
+                    'description' => $item['description'] ?? '-',
+                    'date'        => $item['date'] ?? null,
+                    'start_time'  => !empty($item['start_time']) ? $item['start_time'] . ':00' : null,
+                    'end_time'    => !empty($item['end_time']) ? $item['end_time'] . ':00' : null,
+                    'total_hours' => $item['total_hours'] ?? null,
+                    'rate'        => $item['rate'] ?? null,
+                    'amount'      => $amount,
                 ];
             });
 
-            // Calculate subtotal from normalized items
             $subTotal = $normalizedItems->sum('amount');
-
-            // Calculate tax and total
             $taxRate = $request->input('tax_rate', 0);
             $taxAmount = ($taxRate / 100) * $subTotal;
             $total = $subTotal + $taxAmount;
 
-            // Save invoice
             $invoice = Invoice::create([
                 'invoice_no'   => $request->invoice_no,
                 'invoice_date' => $request->invoice_date,
@@ -95,7 +102,6 @@ class InvoiceController extends Controller
                 'note'         => $request->note ?? null,
             ]);
 
-            // Save invoice items
             foreach ($normalizedItems as $item) {
                 InvoiceItem::create(array_merge($item, ['invoice_id' => $invoice->id]));
             }
@@ -108,30 +114,25 @@ class InvoiceController extends Controller
         }
     }
 
-
-
     public function markPaid($id)
     {
         $invoice = Invoice::findOrFail($id);
-        
-        // Ensure the invoice belongs to the authenticated user
-        if ($invoice->user_id != Auth::id()) {
-            return redirect()->route('invoices.index')->with('error', 'You are not authorized to modify this invoice.');
+
+        // Admin or Account can mark any invoice
+        if (Auth::user()->hasAnyRole(['admin', 'account']) || $invoice->user_id === Auth::id()) {
+            $invoice->update(['status' => 'paid']);
+            return redirect()->route('invoices.index')->with('success', 'Invoice marked as paid!');
         }
 
-        // Mark invoice as paid
-        $invoice->update(['status' => 'paid']);
-
-        return redirect()->route('invoices.index')->with('success', 'Invoice marked as paid!');
+        return redirect()->route('invoices.index')->with('error', 'Unauthorized.');
     }
 
     public function edit($id)
     {
         $invoice = Invoice::findOrFail($id);
 
-        // Ensure the invoice belongs to the authenticated user
-        if ($invoice->user_id != Auth::id()) {
-            return redirect()->route('invoices.index')->with('error', 'You are not authorized to edit this invoice.');
+        if (!Auth::user()->hasRole('admin') && $invoice->user_id !== Auth::id()) {
+            return redirect()->route('invoices.index')->with('error', 'Unauthorized.');
         }
 
         $clients = Auth::user()->clients()->get();
@@ -140,49 +141,40 @@ class InvoiceController extends Controller
 
     public function update(StoreInvoiceRequest $request, $id)
     {
+        $invoice = Invoice::findOrFail($id);
+
+        if (!Auth::user()->hasRole('admin') && $invoice->user_id !== Auth::id()) {
+            return redirect()->route('invoices.index')->with('error', 'Unauthorized.');
+        }
+
         try {
-            $invoice = Invoice::findOrFail($id);
-
-            if ($invoice->user_id != Auth::id()) {
-                return redirect()->route('invoices.index')->with('error', 'You are not authorized to update this invoice.');
-            }
-
             $items = $request->input('items');
 
             $normalizedItems = collect($items)->map(function ($item) {
                 $hasRateAndHours = isset($item['rate'], $item['total_hours']) &&
-                                is_numeric($item['rate']) &&
-                                is_numeric($item['total_hours']);
+                    is_numeric($item['rate']) && is_numeric($item['total_hours']);
 
-                $amount = null;
-
-                if (isset($item['amount']) && is_numeric($item['amount'])) {
-                    $amount = floatval($item['amount']);
-                } elseif ($hasRateAndHours) {
-                    $amount = floatval($item['rate']) * floatval($item['total_hours']);
-                } else {
-                    $amount = 0; // fallback if nothing provided
-                }
+                $amount = isset($item['amount']) && is_numeric($item['amount'])
+                    ? floatval($item['amount'])
+                    : ($hasRateAndHours ? floatval($item['rate']) * floatval($item['total_hours']) : 0);
 
                 return [
-                    'name'         => $item['name'] ?? '-',
-                    'description'  => $item['description'] ?? '-',
-                    'date'         => $item['date'] ?? null,
-                    'start_time'   => !empty($item['start_time']) ? $item['start_time'] . ':00' : null,
-                    'end_time'     => !empty($item['end_time']) ? $item['end_time'] . ':00' : null,
-                    'total_hours'  => $item['total_hours'] ?? null,
-                    'rate'         => $item['rate'] ?? null,
-                    'amount'       => $amount,
+                    'name'        => $item['name'] ?? '-',
+                    'description' => $item['description'] ?? '-',
+                    'date'        => $item['date'] ?? null,
+                    'start_time'  => !empty($item['start_time']) ? $item['start_time'] . ':00' : null,
+                    'end_time'    => !empty($item['end_time']) ? $item['end_time'] . ':00' : null,
+                    'total_hours' => $item['total_hours'] ?? null,
+                    'rate'        => $item['rate'] ?? null,
+                    'amount'      => $amount,
                 ];
             });
 
-            // Calculate totals
             $subTotal = $normalizedItems->sum('amount');
             $taxRate = $request->input('tax_rate', 0);
             $taxAmount = ($taxRate / 100) * $subTotal;
             $total = $subTotal + $taxAmount;
 
-            // Update invoice
             $invoice->update([
                 'invoice_no'   => $request->invoice_no,
                 'invoice_date' => $request->invoice_date,
@@ -198,7 +190,6 @@ class InvoiceController extends Controller
                 'note'         => $request->note,
             ]);
 
-            // Replace items
             $invoice->items()->delete();
 
             foreach ($normalizedItems as $item) {
@@ -211,25 +202,31 @@ class InvoiceController extends Controller
         }
     }
 
-
-
     public function generatePDF($id)
     {
         $invoice = Invoice::with(['client', 'user.profile', 'items'])->findOrFail($id);
 
+        // Restrict access if not owner or not admin/account
+        if (!Auth::user()->hasAnyRole(['admin', 'account']) && $invoice->user_id !== Auth::id()) {
+            return redirect()->route('invoices.index')->with('error', 'Unauthorized.');
+        }
+
         $pdf = app(PDF::class)->loadView('invoices.pdf', compact('invoice'));
-
         return $pdf->stream('invoice_' . $invoice->invoice_no . '.pdf');
-
-        // return $pdf->download('invoice_' . $invoice->invoice_no . '.pdf'); // Download the PDF
     }
 
-    // Bulk delete
     public function bulkDelete(Request $request)
     {
-        Invoice::whereIn('id', $request->selected_invoices)->delete();
-        return redirect()->route('invoices.index')->with('success', 'Selected invoices deleted successfully.');
+        $invoiceIds = $request->selected_invoices;
+
+        if (Auth::user()->hasRole('staff')) {
+            // Staff can delete only their invoices
+            Invoice::whereIn('id', $invoiceIds)->where('user_id', Auth::id())->delete();
+        } else {
+            // Admin/Account can delete all
+            Invoice::whereIn('id', $invoiceIds)->delete();
+        }
+
+        return redirect()->route('invoices.index')->with('success', 'Selected invoices deleted.');
     }
-
-
 }

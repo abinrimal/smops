@@ -21,11 +21,8 @@ class UserProfileController extends Controller
 
     Public function edit(){
 
-        $profile = Auth::user()->profile;
-
-        if (!$profile) {
-            return redirect()->route('profile.create')->with('error', 'Profile not found. Please create one.');
-        }
+        $user = Auth::user();
+        $profile = $user->profile ?? $user->profile()->create();
 
         return view('profile.edit', compact('profile'));
     }

@@ -22,6 +22,7 @@ class UserProfile extends Model
         'bsb',
         'account_number',
         'pay_id',
+        'address',
     ];
 
     public function user()

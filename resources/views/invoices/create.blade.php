@@ -49,7 +49,7 @@
 
             {{-- Logo --}}
             <div class="col-md-4 d-flex justify-content-end align-items-start">
-                @if(Auth::user()->profile->logo)
+                @if(Auth::user()->profile && Auth::user()->profile->logo)
                     <img src="{{ asset('storage/' . Auth::user()->profile->logo) }}" 
                         alt="User Logo" 
                         class="img-thumbnail" 
