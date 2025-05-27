@@ -19,6 +19,33 @@
             }
         });
     });
+        // Add new client AJAX form
+    $('#new-client-form').submit(function (e) {
+        e.preventDefault();
+
+        $.ajax({
+                url: '/clients',
+                method: 'POST',
+                data: $('#new-client-form').serialize(),
+                success: function (client) {
+                    // success logic
+                },
+                error: function (xhr) {
+                    if (xhr.status === 422) {
+                        let errors = xhr.responseJSON.errors;
+                        let errorList = '';
+                        for (let field in errors) {
+                            errorList += errors[field].join(', ') + '\n';
+                        }
+                        alert("Validation Errors:\n" + errorList);
+                    } else {
+                        alert('Failed to add client. Please try again.');
+                    }
+                }
+            });
+    });
+
+
 
        //Function to update total hours and amount for each item
         function updateItemDetails(index) {

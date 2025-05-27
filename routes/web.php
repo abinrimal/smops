@@ -42,6 +42,8 @@ Route::middleware('auth')->group(function () {
     
     Route::resource('clients', ClientController::class);
     Route::get('/clients/{id}', [ClientController::class, 'getClientDetails']);
+    Route::post('/clients/ajax-store', [ClientController::class, 'ajaxStore']);
+
 
     Route::resource('invoices', InvoiceController::class);
     Route::post('/invoices/{invoice}/mark-paid', [InvoiceController::class, 'markPaid'])->name('invoices.markPaid');

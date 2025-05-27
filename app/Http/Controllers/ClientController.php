@@ -16,7 +16,7 @@ class ClientController extends Controller
      */
     public function index(Request $request)
     {
-        $this->authorize('view client');
+        $this->authorize('viewAny', Client::class); 
         
         $query = Client::where('user_id', Auth::id());
 
@@ -58,6 +58,22 @@ class ClientController extends Controller
     
         return redirect()->route('clients.index')->with('success', 'Client added successfully!');
      }
+
+    public function ajaxStore(StoreClientRequest $request)
+    {
+        $this->authorize('create', Client::class);
+        $data = $request->validated();
+
+        if ($request->hasFile('logo')) {
+            $data['logo'] = $request->file('logo')->store('client-logos', 'public');
+        }
+
+        $data['user_id'] = Auth::id();
+        $client = Client::create($data);
+
+        return response()->json($client);
+    }
+
 
     /**
      * Display the specified resource.
@@ -106,8 +122,7 @@ class ClientController extends Controller
 
     public function getClientDetails($id)
     {
-        Log::info("getClientDetails method hit for client ID: " . $id);
-        dd('hello World');
+        
         // Fetch the client using the ID
         $client = Client::find($id);
     

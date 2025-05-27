@@ -13,7 +13,7 @@ class ClientPolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->id === $client->user_id;
+        return true;
     }
 
     /**
@@ -29,7 +29,8 @@ class ClientPolicy
      */
     public function create(User $user): bool
     {
-        return $user->id === $client->user_id;
+        return true;
+
     }
 
     /**

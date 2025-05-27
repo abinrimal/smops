@@ -35,7 +35,11 @@
 
             {{-- Client Input & Details --}}
             <div class="col-md-4">
-                <label for="client_name" class="fw-bold mb-2">Client</label>
+                <label for="client_name" class="fw-bold mb-2">Client</label> 
+                {{-- Add Client Button --}}
+                <button type="button" class="btn btn-sm btn-secondary mb-4" data-bs-toggle="modal" data-bs-target="#addClientModal">
+                    + Add New Client
+                </button>
                 <input type="text" id="client_name" class="form-control mb-2" placeholder="Type client name" autocomplete="off">
                 <input type="hidden" name="client_id" id="client_id">
                 
@@ -158,6 +162,32 @@
         <button type="submit" class="btn btn-primary">Create Invoice</button>
     </form>
 </div>
-
+{{-- Add New Client Modal --}}
+<div class="modal fade" id="addClientModal" tabindex="-1" aria-labelledby="addClientModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <form id="new-client-form">
+            @csrf
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Client</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" name="name" placeholder="Client Name" required class="form-control mb-2">
+                    <input type="text" name="abn" placeholder="ABN" class="form-control mb-2">
+                    <input type="text" name="address" placeholder="Address" class="form-control mb-2">
+                    <input type="text" name="phone" placeholder="Phone" class="form-control mb-2">
+                    <input type="email" name="email" placeholder="Email" class="form-control mb-2">
+                    <input type="text" name="contact_person" placeholder="Contact Person" required class="form-control mb-2">
+                    <input type="text" name="company" placeholder="company" required class="form-control mb-2">
+                    <input type="text" name="abn" placeholder="ABN" required class="form-control mb-2">
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Add Client</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
 @include('invoices.partials.scripts')
 @endsection
