@@ -71,6 +71,11 @@
                             <i class="bi bi-receipt"></i> Invoices
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('standard-invoices*') ? 'active' : '' }}" href="{{ route('standard-invoices.index') }}">
+                            <i class="bi bi-receipt-cutoff"></i> Standard Invoices
+                        </a>
+                    </li>
                     @endauth
                 </ul>
 
@@ -134,7 +139,11 @@
             </nav>
 
             <main class="py-4 container">
-                @yield('content')
+                @isset($slot)
+                    {{ $slot }}
+                @else
+                    @yield('content')
+                @endisset
             </main>
         </div>
     </div>

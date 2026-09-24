@@ -60,9 +60,11 @@ class ClientController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Client $client)
     {
-        //
+        abort_unless($client->user_id === Auth::id(), 404);
+
+        return view('clients.show', compact('client'));
     }
 
     /**

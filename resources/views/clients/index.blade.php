@@ -41,6 +41,7 @@
                     <th scope="col">#</th>
                     <th scope="col">Contact Person</th>
                     <th scope="col">Company</th>
+                    <th scope="col">Logo</th>
                     <th scope="col">ABN</th>
                     <th scope="col">Phone</th>
                     <th scope="col">Address</th>
@@ -53,7 +54,14 @@
                 <tr>
                     <th scope="row">{{ $clients->firstItem() + $index }}</th>
                     <td>{{ $client->contact_person }}</td>
-                    <td>{{ $client->company }}</td>
+                    <td><a href="{{ route('clients.show', $client) }}">{{ $client->company }}</a></td>
+                    <td>
+                        @if($client->logo)
+                            <img src="{{ asset('storage/' . $client->logo) }}" alt="{{ $client->company }} logo" class="img-thumbnail" style="width: 56px; height: 56px; object-fit: contain;">
+                        @else
+                            <span class="text-muted">N/A</span>
+                        @endif
+                    </td>
                     <td>{{ $client->abn }}</td>
                     <td>{{ $client->phone }}</td>
                     <td>{{ $client->address }}</td>

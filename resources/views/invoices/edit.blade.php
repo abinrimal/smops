@@ -57,7 +57,7 @@
         {{-- Invoice Info --}}
         <div class="mb-4">
             <label for="invoice_no">Invoice No. :</label>
-            <input type="text" name="invoice_no" id="invoice_no" value="{{ old('invoice_no', $invoice->invoice_no) }}" required class="form-control bottom-boder">
+            <input type="text" id="invoice_no" value="{{ $invoice->invoice_no }}" readonly class="form-control bottom-boder">
         </div>
 
         <div class="row mb-4">

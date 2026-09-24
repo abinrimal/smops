@@ -47,6 +47,18 @@ class InvoiceController extends Controller
         try {
             $items = $request->input('items');
 
+            $sequenceRow = DB::table('invoice_sequences')
+                ->where('id', 1)
+                ->lockForUpdate()
+                ->first();
+            $sequence = $sequenceRow->next_sequence;
+            DB::table('invoice_sequences')
+                ->where('id', 1)
+                ->update([
+                    'next_sequence' => $sequence + 1,
+                    'updated_at' => now(),
+                ]);
+
             // Prepare and normalize items with valid amounts
             $normalizedItems = collect($items)->map(function ($item) {
                 $hasRateAndHours = isset($item['total_hours'], $item['rate']) &&
@@ -80,7 +92,7 @@ class InvoiceController extends Controller
 
             // Save invoice
             $invoice = Invoice::create([
-                'invoice_no'   => $request->invoice_no,
+                'invoice_no'   => 'INV-' . $sequence,
                 'invoice_date' => $request->invoice_date,
                 'due_date'     => $request->due_date,
                 'period_from'  => $request->period_from,
@@ -184,7 +196,6 @@ class InvoiceController extends Controller
 
             // Update invoice
             $invoice->update([
-                'invoice_no'   => $request->invoice_no,
                 'invoice_date' => $request->invoice_date,
                 'due_date'     => $request->due_date,
                 'period_from'  => $request->period_from,

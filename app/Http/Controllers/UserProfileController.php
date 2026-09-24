@@ -38,7 +38,7 @@ class UserProfileController extends Controller
         $data = $request->validated();
 
         if ($request->hasFile('logo')) {
-            $logoPath = $request->file('logo')->store('public/logos');
+            $logoPath = $request->file('logo')->store('logos', 'public');
             $data['logo'] = $logoPath; 
         }
 
