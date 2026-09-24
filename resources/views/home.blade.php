@@ -5,8 +5,8 @@
     <!-- Header -->
     <div class="row mb-4">
         <div class="col text-center">
-            <h2 class="text-primary fw-bold">Welcome to SmOps Dashboard 👋</h2>
-            <p class="text-muted">Monitor your operations and stay up to date.</p>
+            <h2 class="text-primary fw-bold">Welcome to Your Dashboard 👋</h2>
+            <p class="text-muted">Monitor your Invoices.</p>
         </div>
     </div>
 
