@@ -1,224 +1,178 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Welcome to SmOps | Free to Manage clients, automate invoicing & streamline operations — all in one platform.</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
-    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-    <style>
-        body {
-            font-family: 'Segoe UI', sans-serif;
-        }
-        .hover-shadow:hover {
-            transform: translateY(-5px);
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-        footer {
-            padding-top: 4rem;
-            padding-bottom: 3rem;
-        }
-        footer .list-unstyled li a {
-            transition: color 0.3s ease;
-        }
-        footer .list-unstyled li a:hover {
-            color: #0d6efd; /* Bootstrap primary color */
-        }
-        /* Footer animations container */
-        .footer-animations {
-            position: absolute;
-            bottom: 1rem;
-            right: 1rem;
-            display: flex;
-            gap: 1rem;
-            pointer-events: none;
-            z-index: 10;
-        }
-        .footer-animations lottie-player {
-            width: 50px;
-            height: 50px;
-            opacity: 0.6;
-            filter: drop-shadow(0 0 2px rgba(13, 110, 253, 0.5));
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Simple invoicing and customer management for Australian tradies and small businesses. Create professional standard and hourly invoices and keep customer details organised.">
+    <meta name="robots" content="index,follow">
+    <title>Simple invoicing software for Australian tradies | @include('partials.brand-name')</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
+    @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 </head>
-<body>
-
-<!-- Header -->
-<header class="bg-white shadow-sm py-3 mb-5">
-    <div class="container d-flex justify-content-between align-items-center">
-        <h1 class="h4 fw-bold mb-0 text-primary">SmOps</h1>
-        <nav>
-            <a href="#features" class="text-decoration-none text-dark me-3">Learn</a>
-            <a href="#trusted" class="text-decoration-none text-dark me-3">Support</a>
-            <a href="{{ route('login') }}" class="btn btn-outline-primary">Login</a>
-            <a href="{{ route('register') }}" class="btn btn-primary">Register</a>
+<body class="homepage-body">
+    <header class="homepage-header">
+        <nav class="homepage-nav" aria-label="Public navigation">
+            <a href="{{ url('/') }}" aria-label="@include('partials.brand-name') home">
+                <x-brand-mark :show-name="true" />
+            </a>
+            <div class="homepage-nav__links">
+                <a href="#how-it-works">How it works</a>
+                <a href="#features">Features</a>
+                <a href="{{ route('login') }}" class="btn btn-outline-primary">Sign in</a>
+                <a href="{{ route('register') }}" class="btn btn-primary">Get started</a>
+            </div>
         </nav>
-    </div>
-</header>
+    </header>
 
-<!-- Hero Section -->
-<section class="container text-center mb-5">
-    <div class="row align-items-center flex-column-reverse flex-md-row">
-        <div class="col-md-6">
-            <h1 class="display-4 fw-bold">Smarter Service Ops with <span class="text-primary">SmOps</span></h1>
-            <p class="lead text-muted mt-3">Manage clients, automate invoicing & streamline operations — all in one platform.</p>
-            <div class="mt-4 d-grid gap-3 d-md-flex justify-content-md-start justify-content-center">
-                <a href="{{ route('clients.index') }}" class="btn btn-primary btn-lg px-4">Get Started</a>
-                <a href="{{ route('profile.show') }}" class="btn btn-outline-secondary btn-lg px-4">View Profile</a>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4 mb-md-0">
-            <lottie-player src="https://assets10.lottiefiles.com/packages/lf20_4kx2q32n.json"
-                           background="transparent" speed="1" loop autoplay style="width: 100%; height: 300px;"></lottie-player>
-        </div>
-    </div>
-</section>
-
-<!-- Features Section -->
-<section id="features" class="container mb-5">
-    <div class="text-center mb-4">
-        <h2 class="fw-bold">What You Can Do</h2>
-        <p class="text-muted">Essential tools for every service-based business.</p>
-    </div>
-    <div class="row g-4">
-        <div class="col-sm-12 col-md-6 col-lg-4">
-            <div class="card h-100 border-0 shadow hover-shadow text-center p-4">
-                <lottie-player src="https://assets1.lottiefiles.com/packages/lf20_ygiuluqn.json"
-                               background="transparent" speed="1" loop autoplay style="height: 200px;"></lottie-player>
-                <h5 class="fw-bold mt-3">Client & Location Management</h5>
-                <p class="text-muted">Organize and manage clients and locations with ease.</p>
-            </div>
-        </div>
-        <div class="col-sm-12 col-md-6 col-lg-4">
-            <div class="card h-100 border-0 shadow hover-shadow text-center p-4">
-                
-                <lottie-player src="https://lottie.host/98261fd0-5d0a-4968-8c79-60749cdb32ca/P6TCkBEm3k.json" background="transparent" speed="1" loop autoplay style="height: 200px;"></lottie-player>
-                <h5 class="fw-bold mt-3">Automated Invoicing</h5>
-                <p class="text-muted">Generate & send invoices automatically, reducing errors.</p>
-            </div>
-        </div>
-        <div class="col-sm-12 col-md-6 col-lg-4">
-            <div class="card h-100 border-0 shadow hover-shadow text-center p-4">
-                <lottie-player src="https://lottie.host/72aa8b93-3fa6-4221-8c76-5cf65f0e5732/EGaBRvG1SR.json"
-                               background="transparent" speed="1" loop autoplay style="height: 200px;"></lottie-player>
-                <h5 class="fw-bold mt-3">Roles & Permissions</h5>
-                <p class="text-muted">Super Admin or Business User — your team, your rules.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Trusted By Section -->
-<section id="trusted" class="py-5 bg-light text-center">
-    <div class="container">
-        <h2 class="fw-bold mb-4">Trusted by 245,000+ customers</h2>
-        <p class="text-muted mb-5">From startups to global enterprises</p>
-        <div class="row justify-content-center text-center g-4">
-            @php
-                $brands = ['HoltCatBlack', 'Universal Music Group', 'Coca Cola', 'Lionsgate', 'Carrefour'];
-            @endphp
-            @foreach ($brands as $brand)
-                <div class="col-6 col-md-2">
-                    <div class="bg-white p-3 shadow-sm rounded fw-bold">{{ $brand }}</div>
+    <main>
+        <section class="homepage-hero" aria-labelledby="hero-heading">
+            <div class="homepage-container homepage-hero__grid">
+                <div class="homepage-hero__copy">
+                    <p class="homepage-eyebrow">Built for Australian tradies</p>
+                    <h1 id="hero-heading">Less paperwork. More time doing the job.</h1>
+                    <p class="homepage-lead">Simple invoicing and customer management for Australian tradies and small businesses. Create professional invoices, manage customer details and keep your business organised without complicated software.</p>
+                    <div class="homepage-actions">
+                        <a href="{{ route('register') }}" class="btn btn-primary btn-lg">Create your account</a>
+                        <a href="#how-it-works" class="btn btn-outline-secondary btn-lg">See how it works</a>
+                    </div>
                 </div>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-<!-- Footer -->
-<!-- Footer -->
-<footer class="bg-white text-muted pt-5 pb-4 mt-5 border-top">
-    <div class="container">
-        <div class="row gx-5 gy-4">
-
-            <!-- Logo + General Links -->
-            <div class="col-12 col-md-4 col-lg-3">
-                <a href="/" class="d-inline-block mb-3">
-                    <img src="images/logo.png" alt="SMOPS" class="img-fluid" style="max-width: 140px;" />
-                </a>
-                <p class="small">Manage your operations efficiently with SmOps.</p>
-
-                <!-- Social icons -->
-                <div class="d-flex gap-3 mt-3">
-                    <a href="#" class="text-muted fs-5"><i class="bi bi-facebook"></i></a>
-                    <a href="#" class="text-muted fs-5"><i class="bi bi-twitter-x"></i></a>
-                    <a href="#" class="text-muted fs-5"><i class="bi bi-instagram"></i></a>
-                    <a href="#" class="text-muted fs-5"><i class="bi bi-linkedin"></i></a>
+                <div class="homepage-product-preview" aria-label="Example customer and invoice screens">
+                    <div class="demo-window demo-window--customer">
+                        <div class="demo-window__bar"><span></span><span></span><span></span><strong>Customers</strong></div>
+                        <div class="demo-customer-row"><span class="demo-avatar">AP</span><span><strong>ABC Plumbing</strong><small>0412 555 018</small></span></div>
+                        <div class="demo-customer-row"><span class="demo-avatar demo-avatar--light">SH</span><span><strong>Smith Home Repairs</strong><small>Brisbane, QLD</small></span></div>
+                    </div>
+                    <div class="demo-window demo-window--invoice">
+                        <div class="demo-window__bar"><span></span><span></span><span></span><strong>Invoice INV-204</strong></div>
+                        <div class="demo-invoice-heading"><span><strong>ABC Plumbing</strong><small>Standard invoice</small></span><span class="demo-status">Due</span></div>
+                        <div class="demo-line"><span>Bathroom repair</span><strong>$450.00</strong></div>
+                        <div class="demo-line"><span>GST</span><strong>$45.00</strong></div>
+                        <div class="demo-total"><span>Total</span><strong>$495.00</strong></div>
+                    </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Footer columns -->
-            <div class="col-6 col-md-4 col-lg-2">
-                <h6 class="text-dark fw-semibold mb-3">Features</h6>
-                <ul class="list-unstyled small">
-                    <li class="mb-2"><a href="/docs" class="text-muted text-decoration-none">Docs</a></li>
-                    <li class="mb-2"><a href="/integrations" class="text-muted text-decoration-none">Integrations</a></li>
-                    <li class="mb-2"><a href="/automations" class="text-muted text-decoration-none">Automations</a></li>
-                    <li class="mb-2"><a href="/ai" class="text-muted text-decoration-none">AI</a></li>
-                    <li class="mb-2"><a href="/kanban" class="text-muted text-decoration-none">Kanban</a></li>
-                </ul>
+        <section id="features" class="homepage-section" aria-labelledby="features-heading">
+            <div class="homepage-container">
+                <div class="homepage-section-heading">
+                    <p class="homepage-eyebrow">The essentials, kept clear</p>
+                    <h2 id="features-heading">Everything you need to stay on top of customers and invoices</h2>
+                </div>
+                <div class="homepage-feature-grid">
+                    <article class="homepage-feature">
+                        <i class="bi bi-person-lines-fill" aria-hidden="true"></i>
+                        <h3>Customer management</h3>
+                        <p>Keep customer names, contact details and business information in one place.</p>
+                    </article>
+                    <article class="homepage-feature">
+                        <i class="bi bi-receipt" aria-hidden="true"></i>
+                        <h3>Simple invoicing</h3>
+                        <p>Create professional standard invoices or use hourly invoicing when you charge for time.</p>
+                    </article>
+                    <article class="homepage-feature">
+                        <i class="bi bi-folder2-open" aria-hidden="true"></i>
+                        <h3>Stay organised</h3>
+                        <p>Find the customer or invoice you need without digging through notebooks and messages.</p>
+                    </article>
+                </div>
             </div>
+        </section>
 
-            <div class="col-6 col-md-4 col-lg-2">
-                <h6 class="text-dark fw-semibold mb-3">Services</h6>
-                <ul class="list-unstyled small">
-                    <li class="mb-2"><a href="https://smallbusinesswebsitedesign.xyz/" class="text-muted text-decoration-none">Website Development</a></li>
-                    <li class="mb-2"><a href="https://smallbusinesswebsitedesign.xyz/" class="text-muted text-decoration-none">Social Media Marketing</a></li>
-                    <li class="mb-2"><a href="https://smallbusinesswebsitedesign.xyz/" class="text-muted text-decoration-none">Ecommerce Development</a></li>
-                    <li class="mb-2"><a href="https://smallbusinesswebsitedesign.xyz/" class="text-muted text-decoration-none">Graphics Design</a></li>
-                    <li class="mb-2"><a href="https://smallbusinesswebsitedesign.xyz/" class="text-muted text-decoration-none">Domain Registration & Hosting</a></li>
-                </ul>
+        <section id="how-it-works" class="homepage-section homepage-section--tinted" aria-labelledby="workflow-heading">
+            <div class="homepage-container">
+                <div class="homepage-section-heading">
+                    <p class="homepage-eyebrow">A straightforward workflow</p>
+                    <h2 id="workflow-heading">From finished job to invoice</h2>
+                </div>
+                <ol class="homepage-steps">
+                    <li><span>01</span><div><h3>Add your customer</h3><p>Save the customer's details once.</p></div></li>
+                    <li><span>02</span><div><h3>Record the work</h3><p>Add the work or services you are charging for.</p></div></li>
+                    <li><span>03</span><div><h3>Create the invoice</h3><p>Choose a standard or hourly invoice for the job.</p></div></li>
+                    <li><span>04</span><div><h3>Send it to your customer</h3><p>Use the professional invoice generated by the application.</p></div></li>
+                    <li><span>05</span><div><h3>Keep your records organised</h3><p>Keep customer and invoice information together.</p></div></li>
+                </ol>
             </div>
+        </section>
 
-            <div class="col-6 col-md-4 col-lg-2">
-                <h6 class="text-dark fw-semibold mb-3">Company</h6>
-                <ul class="list-unstyled small">
-                    <li class="mb-2"><a href="/about" class="text-muted text-decoration-none">About Us</a></li>
-                    <li class="mb-2"><a href="/careers" class="text-muted text-decoration-none">Careers</a></li>
-                    <li class="mb-2"><a href="/blog" class="text-muted text-decoration-none">Blog</a></li>
-                    <li class="mb-2"><a href="/partners" class="text-muted text-decoration-none">Partners</a></li>
-                </ul>
+        <section class="homepage-section" aria-labelledby="preview-heading">
+            <div class="homepage-container homepage-preview-grid">
+                <div class="homepage-section-heading homepage-section-heading--left">
+                    <p class="homepage-eyebrow">A clear view of your work</p>
+                    <h2 id="preview-heading">See your business at a glance</h2>
+                    <p>Customer details and invoice records sit in one straightforward system, so the information you need is easy to find.</p>
+                    <a href="{{ route('register') }}" class="btn btn-primary">Get started</a>
+                </div>
+                <div class="demo-dashboard" aria-label="Fictional example of a customer and invoice list">
+                    <div class="demo-dashboard__top"><strong>Recent invoices</strong><span>All statuses</span></div>
+                    <div class="demo-dashboard__row"><span><strong>INV-204</strong><small>ABC Plumbing</small></span><strong>$495.00</strong><em class="demo-status">Due</em></div>
+                    <div class="demo-dashboard__row"><span><strong>INV-203</strong><small>Smith Home Repairs</small></span><strong>$820.00</strong><em class="demo-status demo-status--paid">Paid</em></div>
+                    <div class="demo-dashboard__row"><span><strong>INV-202</strong><small>Riverbend Maintenance</small></span><strong>$310.00</strong><em class="demo-status">Due</em></div>
+                </div>
             </div>
+        </section>
 
-            <!-- Newsletter Signup -->
-            <div class="col-12 col-md-6 col-lg-3">
-                <h6 class="text-dark fw-semibold mb-3">Stay Updated</h6>
-                <p class="small">Subscribe to our newsletter to get the latest updates.</p>
-                <form action="#" method="post" class="d-flex flex-column flex-sm-row gap-2">
-                    <input type="email" name="email" class="form-control" placeholder="Your email" required>
-                    <button type="submit" class="btn btn-primary">Subscribe</button>
-                </form>
+        <section class="homepage-section homepage-section--tinted" aria-labelledby="trades-heading">
+            <div class="homepage-container homepage-trades">
+                <div class="homepage-section-heading">
+                    <p class="homepage-eyebrow">Made for small businesses</p>
+                    <h2 id="trades-heading">Built for small trade businesses</h2>
+                    <p>Whether you work from a van, a workshop or a small office, your software should help with the paperwork, not create more of it.</p>
+                </div>
+                <div class="homepage-trade-list" aria-label="Trade businesses this product suits">
+                    <span>Electrical</span><span>Plumbing</span><span>Building</span><span>Carpentry</span><span>Landscaping</span><span>Cleaning</span><span>Handyman</span><span>Maintenance</span><span>Other services</span>
+                </div>
             </div>
+        </section>
 
+        <section class="homepage-section" aria-labelledby="simplicity-heading">
+            <div class="homepage-container homepage-simplicity">
+                <div>
+                    <p class="homepage-eyebrow">Keep it straightforward</p>
+                    <h2 id="simplicity-heading">Software shouldn't become another job to learn</h2>
+                </div>
+                <div class="homepage-simplicity__copy">
+                    <p>You already have enough to manage. SmOps is designed to keep customer and invoicing tasks straightforward, with clear screens, readable information and simple workflows.</p>
+                    <ul>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> Clear screens</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> Straightforward forms</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> Easy-to-read information</li>
+                        <li><i class="bi bi-check2" aria-hidden="true"></i> Works on desktop and mobile</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="homepage-cta" aria-labelledby="cta-heading">
+            <div class="homepage-container homepage-cta__inner">
+                <div>
+                    <p class="homepage-eyebrow">Ready when you are</p>
+                    <h2 id="cta-heading">Ready to spend less time on paperwork?</h2>
+                    <p>Create your account and start organising your customers and invoices in one place.</p>
+                </div>
+                <div class="homepage-actions">
+                    <a href="{{ route('register') }}" class="btn btn-primary btn-lg">Get started</a>
+                    <a href="{{ route('login') }}" class="btn btn-outline-secondary btn-lg">Sign in</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="homepage-footer">
+        <div class="homepage-container homepage-footer__inner">
+            <div>
+                <x-brand-mark :show-name="true" alt="SmOps">
+                </x-brand-mark>
+                <p>Simple customer management and invoicing for Australian tradies and small businesses.</p>
+            </div>
+            <nav aria-label="Footer navigation" class="homepage-footer__links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="{{ route('login') }}">Sign in</a>
+                <a href="{{ route('register') }}">Get started</a>
+            </nav>
+            <small>&copy; {{ date('Y') }} @include('partials.brand-name')</small>
         </div>
-
-        <hr class="my-4" />
-
-        <!-- Bottom row -->
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 mt-3">
-            <small class="text-muted">&copy; 2025 SmOps. All rights reserved.</small>
-
-            <div class="d-flex gap-2">
-                <a href="#" target="_blank" rel="noopener">
-                    <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
-                         alt="App Store" style="height: 40px;" />
-                </a>
-                <a href="#" target="_blank" rel="noopener">
-                    <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
-                         alt="Google Play" style="height: 40px;" />
-                </a>
-            </div>
-        </div>
-    </div>
-     <!-- Footer animations -->
-  <div class="footer-animations">
-    <lottie-player src="https://assets3.lottiefiles.com/packages/lf20_x62chJ.json" background="transparent" speed="0.7" loop autoplay></lottie-player>
-  </div>
-</footer>
-
+    </footer>
 </body>
 </html>

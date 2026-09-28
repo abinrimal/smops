@@ -21,10 +21,7 @@ class StoreInvoiceRequest extends FormRequest
      */
     public function rules(): array
     {
-        $invoiceId = $this->route('invoice');
-        
         return [
-            'invoice_no'    => 'unique:invoices,invoice_no,' . $invoiceId,
             'invoice_date'  => 'nullable|date',
             'due_date'      => 'nullable|date|after_or_equal:invoice_date',
             'client_id'     => 'required|exists:clients,id',

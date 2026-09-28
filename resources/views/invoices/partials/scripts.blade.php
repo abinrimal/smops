@@ -75,15 +75,15 @@
                 const index = document.querySelectorAll('.item-row').length;
                 const newItemRow = `
                     <tr class="item-row mb-10" id="item-${index}">
-                        <td><input type="text" name="items[${index}][description]"  class="form-control bottom-boder" placeholder="Description"></td>
-                        <td><input type="text" name="items[${index}][name]" class="form-control bottom-boder" placeholder="Name"></td>
-                        <td><input type="date" name="items[${index}][date]" class="form-control bottom-boder"></td>
-                        <td><input type="time" name="items[${index}][start_time]" class="form-control" onchange="updateItemDetails(${index})"></td>
-                        <td><input type="time" name="items[${index}][end_time]" class="form-control" onchange="updateItemDetails(${index})"></td>
-                        <td><input type="number" name="items[${index}][total_hours]" step="0.01" class="form-control bottom-boder" placeholder="Total Hours" onchange="updateItemDetails(${index})"></td>
-                        <td><input type="number" name="items[${index}][rate]" step="0.01" class="form-control" placeholder="Rate" onchange="updateItemDetails(${index})"></td>
-                        <td><input type="number" name="items[${index}][amount]" step="0.01" class="form-control" placeholder="Amount" onchange="updateInvoiceTotals()" ></td>
-                        <td><button type="button" class="remove-item btn btn-sm btn-danger" data-index="${index}">Remove</button></td>
+                        <td data-label="Description" class="item-description"><input type="text" name="items[${index}][description]" class="form-control" placeholder="What was the work?" aria-label="Description"></td>
+                        <td data-label="Name" class="item-name"><input type="text" name="items[${index}][name]" class="form-control" placeholder="Optional name" aria-label="Name"></td>
+                        <td data-label="Date"><input type="date" name="items[${index}][date]" class="form-control" aria-label="Work date"></td>
+                        <td data-label="Start time"><input type="time" name="items[${index}][start_time]" class="form-control" aria-label="Start time" onchange="updateItemDetails(${index})"></td>
+                        <td data-label="End time"><input type="time" name="items[${index}][end_time]" class="form-control" aria-label="End time" onchange="updateItemDetails(${index})"></td>
+                        <td data-label="Hours"><input type="number" name="items[${index}][total_hours]" step="0.01" class="form-control" placeholder="Hours" aria-label="Total hours" onchange="updateItemDetails(${index})"></td>
+                        <td data-label="Rate"><input type="number" name="items[${index}][rate]" step="0.01" class="form-control" placeholder="Rate" aria-label="Rate" onchange="updateItemDetails(${index})"></td>
+                        <td data-label="Amount" class="item-amount"><input type="number" name="items[${index}][amount]" step="0.01" class="form-control" placeholder="Amount" aria-label="Amount" onchange="updateInvoiceTotals()" ></td>
+                        <td data-label="" class="item-action"><button type="button" class="remove-item btn btn-sm btn-outline-danger" data-index="${index}">Remove item</button></td>
                     </tr>
                 `;
                 document.getElementById('items-wrapper').insertAdjacentHTML('beforeend', newItemRow);
