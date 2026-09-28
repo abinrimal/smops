@@ -1,17 +1,18 @@
-<div class="container py-4">
+<div class="standard-invoice-page container-fluid py-3 py-md-4">
     @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
         <div>
+            <div class="text-muted small mb-1">Invoices / Standard</div>
             <h1 class="h3 mb-1">{{ $standardInvoice->invoice_no }}</h1>
             <span class="badge text-bg-{{ $standardInvoice->status === 'paid' ? 'success' : ($standardInvoice->status === 'partial' ? 'warning' : 'secondary') }}">{{ ucfirst($standardInvoice->status) }}</span>
         </div>
-        <div class="d-flex gap-2">
+        <div class="page-actions">
             <a href="{{ route('standard-invoices.index') }}" class="btn btn-outline-secondary">Back</a>
             <a href="{{ route('standard-invoices.edit', $standardInvoice) }}" class="btn btn-outline-primary">Edit</a>
-            <a href="{{ route('standard-invoices.pdf', $standardInvoice) }}" class="btn btn-dark">PDF</a>
+            <a href="{{ route('standard-invoices.pdf', $standardInvoice) }}" class="btn btn-dark">Download PDF</a>
             <button type="button" wire:click="delete" wire:confirm="Delete this standard invoice?" class="btn btn-outline-danger">Delete</button>
         </div>
     </div>
@@ -46,19 +47,21 @@
         </div>
     </div>
 
-    <div class="card mb-4">
+    <section class="invoice-section mb-4" aria-labelledby="invoice-summary-heading">
         <div class="card-body">
+            <h2 id="invoice-summary-heading" class="section-heading">Invoice details</h2>
             <div class="row g-3">
                 <div class="col-md-4"><strong>Invoice Date:</strong> {{ $standardInvoice->invoice_date?->format('Y-m-d') }}</div>
                 <div class="col-md-4"><strong>Due Date:</strong> {{ $standardInvoice->due_date?->format('Y-m-d') ?? '-' }}</div>
                 <div class="col-md-4"><strong>Status:</strong> {{ ucfirst($standardInvoice->status) }}</div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <div class="card mb-4">
+    <section class="invoice-section mb-4" aria-labelledby="invoice-items-heading">
+        <h2 id="invoice-items-heading" class="section-heading">What you did</h2>
         <div class="table-responsive">
-            <table class="table table-bordered mb-0">
+                    <table class="table mb-0">
                 <thead class="table-light"><tr><th>Description</th><th class="text-end">Quantity</th><th class="text-end">Rate</th><th class="text-end">Amount</th></tr></thead>
                 <tbody>
                     @foreach ($standardInvoice->items as $item)
@@ -81,7 +84,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
     @if ($standardInvoice->note)
         <div class="card"><div class="card-header fw-semibold">Note</div><div class="card-body">{!! nl2br(e($standardInvoice->note)) !!}</div></div>

@@ -1,22 +1,29 @@
-<div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 mb-0">Standard Invoices</h1>
-        <a href="{{ route('standard-invoices.create') }}" class="btn btn-primary">Create Standard Invoice</a>
+<div class="standard-invoice-page container-fluid py-3 py-md-4">
+    <div class="page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <div class="text-muted small mb-1">Invoices</div>
+            <h1 class="h3 mb-1">Standard Invoices</h1>
+            <p class="text-muted mb-0">Create and manage simple customer invoices.</p>
+        </div>
+        <a href="{{ route('standard-invoices.create') }}" class="btn btn-primary">+ Create Standard Invoice</a>
     </div>
 
     @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
     @endif
 
-    <div class="card">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <span class="fw-semibold">Invoice List</span>
-            <select wire:model.live="filterStatus" class="form-select" style="max-width: 160px;">
+    <div class="invoice-section">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-3">
+            <h2 class="h5 mb-0">Your invoices</h2>
+            <div class="d-flex align-items-center gap-2">
+                <label for="standard-invoice-status" class="form-label mb-0 text-nowrap">Show</label>
+                <select id="standard-invoice-status" wire:model.live="filterStatus" class="form-select">
                 <option value="">All statuses</option>
                 <option value="due">Due</option>
                 <option value="partial">Partial</option>
                 <option value="paid">Paid</option>
-            </select>
+                </select>
+            </div>
         </div>
         <div class="table-responsive">
             <table class="table table-hover mb-0 align-middle">
@@ -34,18 +41,18 @@
                 <tbody>
                     @forelse ($invoices as $invoice)
                         <tr>
-                            <td class="fw-semibold">{{ $invoice->invoice_no }}</td>
-                            <td>{{ $invoice->client->company }}</td>
-                            <td>{{ $invoice->invoice_date?->format('Y-m-d') }}</td>
-                            <td>{{ $invoice->due_date?->format('Y-m-d') ?? '-' }}</td>
-                            <td class="text-end">${{ number_format((float) $invoice->total, 2) }}</td>
-                            <td><span class="badge text-bg-{{ $invoice->status === 'paid' ? 'success' : ($invoice->status === 'partial' ? 'warning' : 'secondary') }}">{{ ucfirst($invoice->status) }}</span></td>
-                            <td class="text-end">
-                                <div class="btn-group btn-group-sm">
-                                    <a href="{{ route('standard-invoices.show', $invoice) }}" class="btn btn-outline-secondary">View</a>
-                                    <a href="{{ route('standard-invoices.edit', $invoice) }}" class="btn btn-outline-primary">Edit</a>
-                                    <a href="{{ route('standard-invoices.pdf', $invoice) }}" class="btn btn-outline-dark">PDF</a>
-                                    <button type="button" wire:click="delete({{ $invoice->id }})" wire:confirm="Delete this standard invoice?" class="btn btn-outline-danger">Delete</button>
+                            <td data-label="Invoice number" class="fw-semibold">{{ $invoice->invoice_no }}</td>
+                            <td data-label="Customer">{{ $invoice->client->company }}</td>
+                            <td data-label="Invoice date">{{ $invoice->invoice_date?->format('d/m/Y') }}</td>
+                            <td data-label="Due date">{{ $invoice->due_date?->format('d/m/Y') ?? '-' }}</td>
+                            <td data-label="Total" class="text-end">${{ number_format((float) $invoice->total, 2) }}</td>
+                            <td data-label="Status"><span class="badge text-bg-{{ $invoice->status === 'paid' ? 'success' : ($invoice->status === 'partial' ? 'warning' : 'secondary') }}">{{ ucfirst($invoice->status) }}</span></td>
+                            <td data-label="Actions" class="text-end">
+                                <div class="d-flex flex-wrap justify-content-end gap-2">
+                                    <a href="{{ route('standard-invoices.show', $invoice) }}" class="btn btn-sm btn-outline-secondary">View</a>
+                                    <a href="{{ route('standard-invoices.edit', $invoice) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                                    <a href="{{ route('standard-invoices.pdf', $invoice) }}" class="btn btn-sm btn-outline-dark">Download PDF</a>
+                                    <button type="button" wire:click="delete({{ $invoice->id }})" wire:confirm="Delete this standard invoice?" class="btn btn-sm btn-outline-danger">Delete</button>
                                 </div>
                             </td>
                         </tr>
@@ -56,7 +63,7 @@
             </table>
         </div>
         @if ($invoices->hasPages())
-            <div class="card-footer">{{ $invoices->links() }}</div>
+            <div class="pt-3">{{ $invoices->links() }}</div>
         @endif
     </div>
 </div>

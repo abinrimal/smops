@@ -1,6 +1,7 @@
-<div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<div class="standard-invoice-page container-fluid py-3 py-md-4">
+    <div class="page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
         <div>
+            <div class="text-muted small mb-1">Invoices / Standard</div>
             <h1 class="h3 mb-1">{{ $isEdit ? 'Edit Standard Invoice' : 'Create Standard Invoice' }}</h1>
             @if ($isEdit)
                 <div class="text-muted">{{ $standardInvoice->invoice_no }}</div>
@@ -26,9 +27,9 @@
     @endif
 
     <form wire:submit="save">
-        <div class="card mb-4">
-            <div class="card-body">
-                <div class="row g-3">
+        <section class="invoice-section mb-4" aria-labelledby="invoice-details-heading">
+            <h2 id="invoice-details-heading" class="section-heading">1. Customer and invoice details</h2>
+            <div class="row g-3">
                     <div class="col-md-4">
                         <label class="form-label">Invoice Number</label>
                         <input type="text" class="form-control" value="{{ $isEdit ? $standardInvoice->invoice_no : 'Generated on save' }}" readonly>
@@ -44,7 +45,7 @@
                         @error('due_date') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
                     <div class="col-md-6">
-                        <label for="client_id" class="form-label">Client</label>
+                        <label for="client_id" class="form-label">Customer</label>
                         <select id="client_id" wire:model="client_id" class="form-select @error('client_id') is-invalid @enderror">
                             <option value="">Select client</option>
                             @foreach ($clients as $client)
@@ -54,8 +55,8 @@
                         @error('client_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
                     <div class="col-md-3">
-                        <label for="tax_rate" class="form-label">GST</label> (%)</label>
-                        <input id="tax_rate" type="number" default="10" min="0" max="100" step="0.01" wire:model.live="tax_rate" class="form-control @error('tax_rate') is-invalid @enderror">
+                        <label for="tax_rate" class="form-label">GST (%)</label>
+                        <input id="tax_rate" type="number" min="0" max="100" step="0.01" wire:model.live="tax_rate" class="form-control @error('tax_rate') is-invalid @enderror">
                         @error('tax_rate') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
                     @if ($isEdit)
@@ -74,17 +75,19 @@
                         <textarea id="note" wire:model="note" rows="3" class="form-control @error('note') is-invalid @enderror"></textarea>
                         @error('note') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
-                </div>
             </div>
-        </div>
+        </section>
 
-        <div class="card mb-4">
-            <div class="card-header d-flex justify-content-between align-items-center">
-                <span class="fw-semibold">Line Items</span>
-                <button type="button" wire:click="addItem" class="btn btn-sm btn-outline-primary">Add Item</button>
+        <section class="invoice-section standard-invoice-items mb-4" aria-labelledby="line-items-heading">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-3">
+                <div>
+                    <h2 id="line-items-heading" class="section-heading mb-1">2. What did you do?</h2>
+                    <p class="text-muted mb-0">Add each job or service as a separate line.</p>
+                </div>
+                <button type="button" wire:click="addItem" class="btn btn-outline-primary">+ Add item</button>
             </div>
             <div class="table-responsive">
-                <table class="table table-bordered mb-0 align-middle">
+                <table class="table mb-0 align-middle">
                     <thead class="table-light">
                         <tr>
                             <th>Description</th>
@@ -97,44 +100,50 @@
                     <tbody>
                         @foreach ($items as $index => $item)
                             <tr wire:key="standard-invoice-item-{{ $index }}">
-                                <td>
-                                    <input type="text" wire:model.live="items.{{ $index }}.description" class="form-control @error('items.' . $index . '.description') is-invalid @enderror">
+                                <td data-label="Description" class="item-description">
+                                    <label for="item-description-{{ $index }}" class="visually-hidden">Description</label>
+                                    <input id="item-description-{{ $index }}" type="text" wire:model.live="items.{{ $index }}.description" class="form-control @error('items.' . $index . '.description') is-invalid @enderror">
                                     @error('items.' . $index . '.description') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </td>
-                                <td>
-                                    <input type="number" min="0.01" step="0.01" wire:model.live="items.{{ $index }}.quantity" class="form-control @error('items.' . $index . '.quantity') is-invalid @enderror">
+                                <td data-label="Quantity">
+                                    <label for="item-quantity-{{ $index }}" class="visually-hidden">Quantity</label>
+                                    <input id="item-quantity-{{ $index }}" type="number" min="0.01" step="0.01" wire:model.live="items.{{ $index }}.quantity" class="form-control @error('items.' . $index . '.quantity') is-invalid @enderror">
                                     @error('items.' . $index . '.quantity') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </td>
-                                <td>
-                                    <input type="number" min="0" step="0.01" wire:model.live="items.{{ $index }}.rate" class="form-control @error('items.' . $index . '.rate') is-invalid @enderror">
+                                <td data-label="Rate">
+                                    <label for="item-rate-{{ $index }}" class="visually-hidden">Rate</label>
+                                    <input id="item-rate-{{ $index }}" type="number" min="0" step="0.01" wire:model.live="items.{{ $index }}.rate" class="form-control @error('items.' . $index . '.rate') is-invalid @enderror">
                                     @error('items.' . $index . '.rate') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                 </td>
-                                <td class="text-end">${{ number_format((float) ($item['amount'] ?? 0), 2) }}</td>
-                                <td class="text-center">
-                                    <button type="button" wire:click="removeItem({{ $index }})" class="btn btn-sm btn-outline-danger" @disabled(count($items) === 1)>Remove</button>
+                                <td data-label="Amount" class="item-amount text-end">${{ number_format((float) ($item['amount'] ?? 0), 2) }}</td>
+                                <td data-label="" class="item-action text-center">
+                                    <button type="button" wire:click="removeItem({{ $index }})" class="btn btn-sm btn-outline-danger" @disabled(count($items) === 1)>Remove item</button>
                                 </td>
                             </tr>
                         @endforeach
                     </tbody>
                 </table>
             </div>
-        </div>
+        </section>
 
-        <div class="row justify-content-end mb-4">
+        <section class="row justify-content-end mb-4" aria-labelledby="totals-heading">
             <div class="col-md-5 col-lg-4">
+                <div class="total-summary">
+                    <h2 id="totals-heading" class="section-heading">3. Total</h2>
                 <div class="d-flex justify-content-between border-bottom py-2">
                     <span>Subtotal</span><strong>${{ number_format($this->subtotal, 2) }}</strong>
                 </div>
                 <div class="d-flex justify-content-between border-bottom py-2">
                     <span>GST ({{ number_format((float) ($tax_rate ?: 0), 2) }}%)</span><strong>${{ number_format($this->taxAmount, 2) }}</strong>
                 </div>
-                <div class="d-flex justify-content-between py-2 fs-5">
+                <div class="d-flex justify-content-between py-2 grand-total">
                     <span>Total</span><strong>${{ number_format($this->total, 2) }}</strong>
                 </div>
+                </div>
             </div>
-        </div>
+        </section>
 
-        <div class="d-flex gap-2">
+        <div class="page-actions">
             <button type="submit" class="btn btn-primary">{{ $isEdit ? 'Save Changes' : 'Save Invoice' }}</button>
             <a href="{{ route('standard-invoices.index') }}" class="btn btn-outline-secondary">Cancel</a>
         </div>

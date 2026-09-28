@@ -125,6 +125,120 @@ body {
 		border: 1px solid $border-color;
 		border-radius: $border-radius;
 	}
+
+	.standard-invoice-items {
+		border: 0;
+		overflow: visible;
+	}
+
+	.standard-invoice-items table,
+	.standard-invoice-items tbody,
+	.standard-invoice-items tr,
+	.standard-invoice-items td {
+		display: block;
+		width: 100%;
+	}
+
+	.standard-invoice-items thead {
+		display: none;
+	}
+
+	.standard-invoice-items tr {
+		margin-bottom: 1rem;
+		padding: 0.75rem;
+		border: 1px solid $border-color;
+		border-radius: $border-radius;
+		background: #fff;
+		box-shadow: $box-shadow-sm;
+	}
+
+	.standard-invoice-items td {
+		display: grid;
+		grid-template-columns: 6.5rem minmax(0, 1fr);
+		gap: 0.75rem;
+		align-items: center;
+		padding: 0.5rem 0;
+		border: 0;
+	}
+
+	.standard-invoice-items td::before {
+		content: attr(data-label);
+		color: #45545f;
+		font-size: 0.875rem;
+		font-weight: 700;
+	}
+
+	.standard-invoice-items td.item-description {
+		display: block;
+	}
+
+	.standard-invoice-items td.item-description::before {
+		display: block;
+		margin-bottom: 0.35rem;
+	}
+
+	.standard-invoice-items td.item-amount {
+		text-align: left !important;
+		font-weight: 700;
+	}
+
+	.standard-invoice-items td.item-action {
+		display: block;
+		padding-top: 0.75rem;
+		border-top: 1px solid $border-color;
+	}
+
+	.standard-invoice-items td.item-action::before {
+		display: none;
+	}
+}
+
+.standard-invoice-page .page-header,
+.standard-invoice-page .section-heading {
+	margin-bottom: 1.25rem;
+}
+
+.standard-invoice-page .section-heading {
+	color: #263238;
+	font-size: 1.1rem;
+}
+
+.standard-invoice-page .invoice-section {
+	padding: 1.25rem;
+	background: #fff;
+	border: 1px solid $border-color;
+	border-radius: $border-radius;
+	box-shadow: $box-shadow-sm;
+}
+
+.standard-invoice-page .total-summary {
+	padding: 1rem 1.25rem;
+	background: #eef5f9;
+	border: 1px solid #cbdde9;
+	border-radius: $border-radius;
+}
+
+.standard-invoice-page .grand-total {
+	color: $primary;
+	font-size: 1.35rem;
+	font-weight: 700;
+}
+
+.standard-invoice-page .page-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+@media (max-width: 575.98px) {
+	.standard-invoice-page .page-actions,
+	.standard-invoice-page .page-actions .btn {
+		width: 100%;
+	}
+
+	.standard-invoice-page .invoice-section {
+		padding: 1rem;
+	}
 }
 
 
