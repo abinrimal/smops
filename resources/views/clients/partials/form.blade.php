@@ -15,7 +15,7 @@
     </div>
 
     <div class="col-md-6 mb-3">
-        <label for="company" class="form-label">Company</label>
+        <label for="company" class="form-label">Company Name</label>
         <input
             type="text"
             name="company"

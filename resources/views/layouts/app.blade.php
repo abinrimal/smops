@@ -67,15 +67,16 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->is('invoices*') ? 'active' : '' }}" href="{{ route('invoices.index') }}">
-                            <i class="bi bi-receipt"></i> Invoices
-                        </a>
-                    </li>
-                    <li class="nav-item">
                         <a class="nav-link {{ request()->is('standard-invoices*') ? 'active' : '' }}" href="{{ route('standard-invoices.index') }}">
                             <i class="bi bi-receipt-cutoff"></i> Standard Invoices
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('invoices*') ? 'active' : '' }}" href="{{ route('invoices.index') }}">
+                            <i class="bi bi-receipt"></i> Hourly Invoices
+                        </a>
+                    </li>
+                    
                     @endauth
                 </ul>
 
