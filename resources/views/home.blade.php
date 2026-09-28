@@ -26,16 +26,16 @@
         <div class="alert alert-success" role="status">{{ session('status') }}</div>
     @endif
 
-    @if (!$hasCustomers && !$hasInvoices)
+    @if (!$hasCustomers || !$hasInvoices)
         <section class="dashboard-start" aria-labelledby="start-heading">
             <div>
                 <p class="dashboard-eyebrow">A simple place to start</p>
-                <h2 id="start-heading">Get your business organised</h2>
-                <p>Add a customer first, then create an invoice when you are ready to bill them.</p>
+                <h2 id="start-heading">{{ $hasCustomers ? 'Your business is ready' : 'Get your business organised' }}</h2>
+                <p>{{ $hasCustomers ? 'Your next step is to create an invoice for your work.' : 'Add a customer first, then create an invoice when you are ready to bill them.' }}</p>
             </div>
             <ol>
-                <li><span>1</span><strong>Add your first customer</strong></li>
-                <li><span>2</span><strong>Create your first invoice</strong></li>
+                <li class="{{ $hasCustomers ? 'dashboard-step--complete' : '' }}"><span>{{ $hasCustomers ? '✓' : '1' }}</span><strong>{{ $hasCustomers ? 'Customer added' : 'Add your first customer' }}</strong></li>
+                <li><span>{{ $hasInvoices ? '✓' : '2' }}</span><strong>{{ $hasInvoices ? 'Invoice created' : 'Create your first invoice' }}</strong></li>
                 <li><span>3</span><strong>Keep your records together</strong></li>
             </ol>
         </section>

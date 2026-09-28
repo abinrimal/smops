@@ -42,6 +42,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/my-profile', [UserProfileController::class, 'show'])->name('profile.show');
     Route::get('/my-profile/edit', [UserProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/my-profile', [UserProfileController::class, 'update'])->name('profile.update');
+    Route::get('/setup', [UserProfileController::class, 'setup'])->name('setup.show');
+    Route::put('/setup', [UserProfileController::class, 'completeSetup'])->name('setup.complete');
 
     
     Route::resource('clients', ClientController::class);
