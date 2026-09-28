@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\StandardInvoicePdfController;
 use App\Livewire\StandardInvoices\Create as StandardInvoiceCreate;
@@ -44,6 +45,10 @@ Route::middleware('auth')->group(function () {
     Route::put('/my-profile', [UserProfileController::class, 'update'])->name('profile.update');
     Route::get('/setup', [UserProfileController::class, 'setup'])->name('setup.show');
     Route::put('/setup', [UserProfileController::class, 'completeSetup'])->name('setup.complete');
+    Route::get('/contact-us', [EnquiryController::class, 'create'])->name('enquiries.create');
+    Route::post('/contact-us', [EnquiryController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('enquiries.store');
 
     
     Route::resource('clients', ClientController::class);

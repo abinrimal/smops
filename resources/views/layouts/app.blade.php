@@ -57,6 +57,11 @@
                             <i class="bi bi-receipt"></i> Hourly Invoices
                         </a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->is('contact-us*') ? 'active' : '' }}" href="{{ route('enquiries.create') }}" @if(request()->is('contact-us*')) aria-current="page" @endif>
+                            <i class="bi bi-chat-left-text"></i> Contact Us
+                        </a>
+                    </li>
                     
                     @endauth
                 </ul>

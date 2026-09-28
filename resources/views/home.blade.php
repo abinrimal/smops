@@ -121,6 +121,11 @@
                 <a href="{{ route('invoices.create') }}"><i class="bi bi-clock-history" aria-hidden="true"></i><span><strong>Create hourly invoice</strong><small>Charge for time worked</small></span></a>
                 <a href="{{ route('invoices.index') }}"><i class="bi bi-list-check" aria-hidden="true"></i><span><strong>View invoices</strong><small>Check paid and due invoices</small></span></a>
             </div>
+            <div class="dashboard-help-action">
+                <strong>Need help or have a request?</strong>
+                <p>Tell us what you need and we will get back to you.</p>
+                <a href="{{ route('enquiries.create') }}" class="btn btn-outline-primary">Contact us</a>
+            </div>
         </aside>
     </div>
 </div>

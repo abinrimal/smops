@@ -1272,6 +1272,81 @@ body {
 	color: #52606a;
 }
 
+.dashboard-help-action {
+	margin-top: 1.25rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid $border-color;
+}
+
+.dashboard-help-action p {
+	margin: 0.4rem 0 0.75rem;
+	color: #52606a;
+}
+
+.enquiry-page {
+	max-width: 980px;
+}
+
+.enquiry-page__header {
+	margin-bottom: 1.5rem;
+}
+
+.enquiry-page__header h1 {
+	margin-bottom: 0.5rem;
+	font-size: 2rem;
+}
+
+.enquiry-page__header p:last-child {
+	margin-bottom: 0;
+	color: #52606a;
+	font-size: 1.05rem;
+}
+
+.enquiry-eyebrow {
+	margin-bottom: 0.45rem;
+	color: $primary;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.enquiry-form-surface {
+	padding: clamp(1rem, 3vw, 1.75rem);
+	background: #fff;
+	border: 1px solid $border-color;
+	border-radius: $border-radius;
+	box-shadow: $box-shadow-sm;
+}
+
+.enquiry-form-section + .enquiry-form-section {
+	margin-top: 1.75rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid $border-color;
+}
+
+.enquiry-form-section h2 {
+	margin-bottom: 1rem;
+	font-size: 1.15rem;
+}
+
+.enquiry-form-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 1.75rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid $border-color;
+}
+
+@media (max-width: 575.98px) {
+	.dashboard-help-action .btn,
+	.enquiry-form-actions,
+	.enquiry-form-actions .btn {
+		width: 100%;
+	}
+}
+
 @media (max-width: 991.98px) {
 	.dashboard-summary-grid {
 		grid-template-columns: repeat(2, 1fr);
