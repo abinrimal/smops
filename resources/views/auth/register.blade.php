@@ -1,18 +1,17 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('content')
-<div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
-    <div class="col-md-6">
-        <div class="card shadow">
-            <div class="card-header text-center">{{ __('Register') }}</div>
-
-            <div class="card-body">
+<section class="auth-panel" aria-labelledby="register-heading">
+                <div class="mb-4">
+                    <h1 id="register-heading" class="mb-2">Create your account</h1>
+                    <p class="text-muted mb-0">Set up SmOps to manage your customers and invoices.</p>
+                </div>
                 <form method="POST" action="{{ route('register') }}">
                     @csrf
 
                     {{-- Name --}}
                     <div class="mb-3">
-                        <label for="name" class="form-label">{{ __('Name') }}</label>
+                        <label for="name" class="form-label">Your name</label>
                         <input id="name" type="text"
                             class="form-control @error('name') is-invalid @enderror"
                             name="name" value="{{ old('name') }}" required autocomplete="name" autofocus>
@@ -23,7 +22,7 @@
 
                     {{-- Email --}}
                     <div class="mb-3">
-                        <label for="email" class="form-label">{{ __('Email Address') }}</label>
+                        <label for="email" class="form-label">Email address</label>
                         <input id="email" type="email"
                             class="form-control @error('email') is-invalid @enderror"
                             name="email" value="{{ old('email') }}" required autocomplete="email">
@@ -34,7 +33,7 @@
 
                     {{-- Phone --}}
                     <div class="mb-3">
-                        <label for="phone" class="form-label">{{ __('Phone Number') }}</label>
+                        <label for="phone" class="form-label">Phone number</label>
                         <input id="phone" type="text"
                             class="form-control @error('phone') is-invalid @enderror"
                             name="phone" value="{{ old('phone') }}" required autocomplete="tel">
@@ -45,7 +44,7 @@
 
                     {{-- Password --}}
                     <div class="mb-3">
-                        <label for="password" class="form-label">{{ __('Password') }}</label>
+                        <label for="password" class="form-label">Password</label>
                         <input id="password" type="password"
                             class="form-control @error('password') is-invalid @enderror"
                             name="password" required autocomplete="new-password">
@@ -56,20 +55,19 @@
 
                     {{-- Confirm Password --}}
                     <div class="mb-3">
-                        <label for="password-confirm" class="form-label">{{ __('Confirm Password') }}</label>
+                        <label for="password-confirm" class="form-label">Confirm password</label>
                         <input id="password-confirm" type="password"
                             class="form-control"
                             name="password_confirmation" required autocomplete="new-password">
                     </div>
 
-                    <div class="d-grid">
-                        <button type="submit" class="btn btn-primary">
-                            {{ __('Register') }}
-                        </button>
+                    <div class="auth-actions">
+                        <button type="submit" class="btn btn-primary btn-lg">Create account</button>
+                    </div>
+                    <div class="auth-links">
+                        <span class="text-muted">Already have an account?</span>
+                        <a href="{{ route('login') }}">Sign in</a>
                     </div>
                 </form>
-            </div>
-        </div>
-    </div>
-</div>
+</section>
 @endsection
