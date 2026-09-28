@@ -19,60 +19,40 @@
     @livewireStyles
     @stack('styles')
 
-    <style>
-        html, body, #app { height: 100%; margin: 0; }
-        #sidebarMenu { width: 220px; min-height: 100vh; }
-        .flex-grow-1 { min-height: 100vh; display: flex; flex-direction: column; }
-        .nav-link.active { font-weight: 600; color: #0d6efd; background-color: #e7f1ff; border-radius: 0.375rem; }
-        .btn-primary:hover {
-            box-shadow: 0 6px 10px rgba(13, 110, 253, 0.6);
-            transform: translateY(-2px);
-            transition: all 0.3s ease;
-        }
-        .btn-outline-primary:hover {
-            background-color: #0d6efd;
-            color: white;
-            border-color: #0d6efd;
-            transition: all 0.3s ease;
-        }
-        .smops-logo {
-        max-height: 100%;
-        width: auto;
-    }
-    </style>
 </head>
 <body>
+    <a class="visually-hidden-focusable" href="#main-content">Skip to main content</a>
     <div id="app" class="d-flex">
 
         <!-- Sidebar -->
-        <nav id="sidebarMenu" class="d-md-block bg-light sidebar collapse">
+        <nav id="sidebarMenu" class="smops-sidebar d-md-block bg-white sidebar collapse" aria-label="Main navigation">
             <div class="position-sticky pt-3 d-flex flex-column h-100">
                 <ul class="nav flex-column">
                     <li class="nav-item mb-3 px-3">
-                        <a class="navbar-brand" href="{{ url('/') }}">
-                            <img src="{{ asset('images/logo.png') }}" alt="SmOps Logo" class="img-fluid" style="max-height: 100%;">
+                        <a class="navbar-brand smops-brand" href="{{ url('/') }}">
+                            <img src="{{ asset('images/logo.png') }}" alt="SmOps home">
                         </a>
                     </li>
 
 
                     @auth
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->is('home') ? 'active' : '' }}" href="{{ url('/home') }}">
+                        <a class="nav-link {{ request()->is('home') ? 'active' : '' }}" href="{{ url('/home') }}" @if(request()->is('home')) aria-current="page" @endif>
                             <i class="bi bi-speedometer2"></i> Dashboard
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->is('clients*') ? 'active' : '' }}" href="{{ route('clients.index') }}">
+                        <a class="nav-link {{ request()->is('clients*') ? 'active' : '' }}" href="{{ route('clients.index') }}" @if(request()->is('clients*')) aria-current="page" @endif>
                             <i class="bi bi-people"></i> Clients
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->is('standard-invoices*') ? 'active' : '' }}" href="{{ route('standard-invoices.index') }}">
+                        <a class="nav-link {{ request()->is('standard-invoices*') ? 'active' : '' }}" href="{{ route('standard-invoices.index') }}" @if(request()->is('standard-invoices*')) aria-current="page" @endif>
                             <i class="bi bi-receipt-cutoff"></i> Standard Invoices
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {{ request()->is('invoices*') ? 'active' : '' }}" href="{{ route('invoices.index') }}">
+                        <a class="nav-link {{ request()->is('invoices*') ? 'active' : '' }}" href="{{ route('invoices.index') }}" @if(request()->is('invoices*')) aria-current="page" @endif>
                             <i class="bi bi-receipt"></i> Hourly Invoices
                         </a>
                     </li>
@@ -101,15 +81,15 @@
         </nav>
 
         <!-- Main Content -->
-        <div class="flex-grow-1">
-            <nav class="navbar navbar-light bg-white shadow-sm">
+        <div class="smops-main flex-grow-1">
+            <nav class="smops-topbar navbar navbar-light bg-white">
                 <div class="container-fluid d-flex justify-content-between align-items-center">
                     <div>
                         <button class="btn btn-primary d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle menu">
                             <i class="bi bi-list"></i>
                         </button>
                         <span class="navbar-brand d-md-none">
-                            <img src="{{ asset('images/logo.png') }}" alt="SmOps Logo" class="img-fluid" style="max-height: 100%;">
+                            <img src="{{ asset('images/logo.png') }}" alt="SmOps home" class="img-fluid" style="max-height: 48px; max-width: 150px;">
                         </span>
                     </div>
 
@@ -139,7 +119,7 @@
                 </div>
             </nav>
 
-            <main class="py-4 container">
+            <main id="main-content" class="smops-content py-4 container-fluid" tabindex="-1">
                 @isset($slot)
                     {{ $slot }}
                 @else

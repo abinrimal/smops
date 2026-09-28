@@ -1,9 +1,130 @@
-// Fonts
-@import url('https://fonts.bunny.net/css?family=Nunito');
+@import url('https://fonts.bunny.net/css?family=Nunito:400,500,600,700');
 
 
 // First, use any Sass modules
 @import 'variables' ;
 @import 'bootstrap/scss/bootstrap';
+
+:root {
+	--smops-sidebar-width: 232px;
+	--smops-content-max-width: 1440px;
+	--smops-focus-ring: 0 0 0 0.2rem rgba(23, 105, 170, 0.2);
+}
+
+html,
+body {
+	min-height: 100%;
+}
+
+body {
+	overflow-x: hidden;
+}
+
+#app {
+	min-height: 100vh;
+}
+
+.smops-sidebar {
+	width: var(--smops-sidebar-width);
+	min-height: 100vh;
+	border-right: 1px solid $border-color;
+}
+
+.smops-sidebar .nav-link {
+	min-height: 44px;
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	padding: 0.65rem 0.8rem;
+	color: $body-color;
+	border-radius: $border-radius-sm;
+}
+
+.smops-sidebar .nav-link:hover,
+.smops-sidebar .nav-link:focus-visible,
+.smops-sidebar .nav-link.active {
+	color: $primary;
+	background-color: #e8f1f8;
+}
+
+.smops-brand {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
+
+.smops-brand img {
+	max-width: 150px;
+	max-height: 48px;
+	object-fit: contain;
+}
+
+.smops-main {
+	min-width: 0;
+	min-height: 100vh;
+}
+
+.smops-topbar {
+	min-height: 64px;
+	border-bottom: 1px solid $border-color;
+}
+
+.smops-content {
+	width: min(100%, var(--smops-content-max-width));
+	margin: 0 auto;
+}
+
+.btn {
+	min-height: 44px;
+	font-weight: 600;
+}
+
+.btn-sm {
+	min-height: 38px;
+}
+
+.form-control,
+.form-select {
+	min-height: 44px;
+}
+
+.form-control:focus,
+.form-select:focus,
+.btn:focus-visible,
+.nav-link:focus-visible {
+	border-color: $primary;
+	box-shadow: var(--smops-focus-ring);
+}
+
+.card {
+	border-color: $border-color;
+	box-shadow: $box-shadow-sm;
+}
+
+.table > :not(caption) > * > * {
+	padding: 0.8rem;
+}
+
+.table thead th {
+	color: #45545f;
+	font-size: 0.875rem;
+	font-weight: 700;
+}
+
+@media (max-width: 767.98px) {
+	.smops-sidebar {
+		width: min(86vw, var(--smops-sidebar-width));
+	}
+
+	.smops-content {
+		padding-left: 1rem;
+		padding-right: 1rem;
+	}
+
+	.table-responsive {
+		border: 1px solid $border-color;
+		border-radius: $border-radius;
+	}
+}
 
 
