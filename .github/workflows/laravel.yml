@@ -59,11 +59,12 @@ jobs:
       run: |
         echo "🚀 Deployment Successful: $(date)" > deploy_check.txt
 
-    - name: 📂 Deploy to cPanel via FTP
-      uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+    - name: 📂 Deploy to cPanel via SFTP
+      uses: appleboy/scp-action@v1
       with:
-        server: ${{ secrets.FTP_SERVER }}
+        host: ${{ secrets.FTP_SERVER }}
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
-        local-dir: ./
-        server-dir: /
+        port: 22
+        source: "./*"
+        target: /
