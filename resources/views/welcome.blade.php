@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Welcome to SmOps | Free to Manage clients, automate invoicing & streamline operations — all in one platform.</title>
+    <title>@include('partials.brand-name') | Simple invoicing for Australian businesses</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
     <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
@@ -49,7 +50,7 @@
 <!-- Header -->
 <header class="bg-white shadow-sm py-3 mb-5">
     <div class="container d-flex justify-content-between align-items-center">
-        <h1 class="h4 fw-bold mb-0 text-primary">SmOps</h1>
+        <a href="{{ url('/') }}" class="text-decoration-none"><x-brand-mark :show-name="true" /></a>
         <nav>
             <a href="#features" class="text-decoration-none text-dark me-3">Learn</a>
             <a href="#trusted" class="text-decoration-none text-dark me-3">Support</a>
@@ -63,7 +64,7 @@
 <section class="container text-center mb-5">
     <div class="row align-items-center flex-column-reverse flex-md-row">
         <div class="col-md-6">
-            <h1 class="display-4 fw-bold">Smarter Service Ops with <span class="text-primary">SmOps</span></h1>
+            <h1 class="display-4 fw-bold">Simple business tools for tradies</h1>
             <p class="lead text-muted mt-3">Manage clients, automate invoicing & streamline operations — all in one platform.</p>
             <div class="mt-4 d-grid gap-3 d-md-flex justify-content-md-start justify-content-center">
                 <a href="{{ route('clients.index') }}" class="btn btn-primary btn-lg px-4">Get Started</a>
@@ -138,9 +139,9 @@
             <!-- Logo + General Links -->
             <div class="col-12 col-md-4 col-lg-3">
                 <a href="/" class="d-inline-block mb-3">
-                    <img src="images/logo.png" alt="SMOPS" class="img-fluid" style="max-width: 140px;" />
+                    <x-brand-mark :show-name="true" alt="SmOps" />
                 </a>
-                <p class="small">Manage your operations efficiently with SmOps.</p>
+                <p class="small">Simple tools for managing customers and invoices.</p>
 
                 <!-- Social icons -->
                 <div class="d-flex gap-3 mt-3">

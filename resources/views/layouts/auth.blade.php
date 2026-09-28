@@ -4,14 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content="{{ csrf_token() }}" />
-    <title>@yield('title', 'SmOps')</title>
+    <title>@hasSection('title') @yield('title') @else @include('partials.brand-name') @endif</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 </head>
 <body class="auth-body">
     <main class="auth-shell">
         <div class="auth-container">
             <a class="auth-brand" href="{{ url('/') }}" aria-label="SmOps home">
-                <img src="{{ asset('images/logo.png') }}" alt="SmOps" />
+                <x-brand-mark :show-name="true" />
             </a>
             @yield('content')
         </div>

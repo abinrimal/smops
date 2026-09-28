@@ -4,7 +4,7 @@
 <section class="auth-panel" aria-labelledby="register-heading">
                 <div class="mb-4">
                     <h1 id="register-heading" class="mb-2">Create your account</h1>
-                    <p class="text-muted mb-0">Set up SmOps to manage your customers and invoices.</p>
+                    <p class="text-muted mb-0">Set up your account to manage customers and invoices.</p>
                 </div>
                 <form method="POST" action="{{ route('register') }}">
                     @csrf

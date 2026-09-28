@@ -1,11 +1,15 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container mt-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h2 class="fw-bold text-primary">Your Clients</h2>
-        <a href="{{ route('clients.create') }}" class="btn btn-success">
-            <i class="bi bi-plus-lg"></i> Add Client
+<div class="customer-page container-fluid py-3 py-md-4">
+    <div class="page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+        <div>
+            <div class="text-muted small mb-1">Customers</div>
+            <h1 class="h3 mb-1">Your customers</h1>
+            <p class="text-muted mb-0">Find a customer or add someone new.</p>
+        </div>
+        <a href="{{ route('clients.create') }}" class="btn btn-primary">
+            + Add customer
         </a>
     </div>
 
@@ -19,53 +23,55 @@
     @if($clients->count())
     <form method="GET" action="{{ route('clients.index') }}" class="mb-4">
         <div class="input-group">
+            <label for="customer-search" class="form-label">Find a customer</label>
             <input
+                id="customer-search"
                 type="search"
                 name="search"
                 value="{{ request('search') }}"
                 class="form-control"
-                placeholder="Search clients by name, company, or phone..."
-                aria-label="Search clients"
+                placeholder="Search by company, ABN, phone, or email"
+                aria-label="Search customers"
                 autocomplete="off"
             />
             <button class="btn btn-outline-primary" type="submit">
-                <i class="bi bi-search"></i> Search
+                Search
             </button>
         </div>
     </form>
 
-    <div class="table-responsive shadow-sm rounded">
+    <div class="customer-list table-responsive">
         <table class="table table-hover align-middle mb-0 bg-white">
-            <thead class="table-primary">
+            <thead class="table-light">
                 <tr>
                     <th scope="col">#</th>
-                    <th scope="col">Contact Person</th>
-                    <th scope="col">Company</th>
+                    <th scope="col">Contact</th>
+                    <th scope="col">Customer / business</th>
                     <th scope="col">Logo</th>
                     <th scope="col">ABN</th>
                     <th scope="col">Phone</th>
                     <th scope="col">Address</th>
                     <th scope="col">Website</th>
-                    <th scope="col" class="text-center" style="width: 140px;">Actions</th>
+                    <th scope="col" class="text-end" style="width: 170px;">Actions</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach($clients as $index => $client)
                 <tr>
                     <th scope="row">{{ $clients->firstItem() + $index }}</th>
-                    <td>{{ $client->contact_person }}</td>
-                    <td><a href="{{ route('clients.show', $client) }}">{{ $client->company }}</a></td>
-                    <td>
+                    <td data-label="Contact">{{ $client->contact_person }}</td>
+                    <td data-label="Customer / business"><a class="fw-semibold" href="{{ route('clients.show', $client) }}">{{ $client->company }}</a></td>
+                    <td data-label="Logo">
                         @if($client->logo)
                             <img src="{{ asset('storage/' . $client->logo) }}" alt="{{ $client->company }} logo" class="img-thumbnail" style="width: 56px; height: 56px; object-fit: contain;">
                         @else
                             <span class="text-muted">N/A</span>
                         @endif
                     </td>
-                    <td>{{ $client->abn }}</td>
-                    <td>{{ $client->phone }}</td>
-                    <td>{{ $client->address }}</td>
-                    <td>
+                    <td data-label="ABN">{{ $client->abn }}</td>
+                    <td data-label="Phone">{{ $client->phone }}</td>
+                    <td data-label="Address">{{ $client->address }}</td>
+                    <td data-label="Website">
                         @if($client->website)
                         <a href="{{ $client->website }}" target="_blank" class="text-decoration-none">
                             <i class="bi bi-box-arrow-up-right"></i> Visit
@@ -74,10 +80,9 @@
                         <span class="text-muted">N/A</span>
                         @endif
                     </td>
-                    <td class="text-center">
-                        <a href="{{ route('clients.edit', $client) }}" class="btn btn-sm btn-outline-warning me-2" title="Edit">
-                            <i class="bi bi-pencil-fill"></i>
-                        </a>
+                    <td data-label="Actions" class="text-end">
+                        <div class="d-flex flex-wrap justify-content-end gap-2">
+                        <a href="{{ route('clients.edit', $client) }}" class="btn btn-sm btn-outline-primary">Edit</a>
                         <form
                             action="{{ route('clients.destroy', $client) }}"
                             method="POST"
@@ -86,10 +91,9 @@
                         >
                             @csrf
                             @method('DELETE')
-                            <button class="btn btn-sm btn-outline-danger" title="Delete">
-                                <i class="bi bi-trash-fill"></i>
-                            </button>
+                            <button class="btn btn-sm btn-outline-danger">Delete</button>
                         </form>
+                        </div>
                     </td>
                 </tr>
                 @endforeach
@@ -103,10 +107,10 @@
 
     @else
         <div class="text-center text-muted mt-5">
-            <i class="bi bi-people-fill fs-1 mb-3"></i>
-            <p class="fs-5">No clients found.</p>
+            <p class="fs-5 mb-2">You don't have any customers yet.</p>
+            <p class="text-muted mb-3">Add your first customer to start creating invoices.</p>
             <a href="{{ route('clients.create') }}" class="btn btn-primary">
-                <i class="bi bi-plus-circle"></i> Create one now
+                + Add customer
             </a>
         </div>
     @endif

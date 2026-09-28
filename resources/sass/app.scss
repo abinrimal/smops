@@ -59,6 +59,26 @@ body {
 	object-fit: contain;
 }
 
+.brand-mark {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+}
+
+.brand-mark img {
+	width: auto;
+	max-width: 150px;
+	max-height: 48px;
+	object-fit: contain;
+}
+
+.brand-mark__name {
+	color: #263238;
+	font-size: 1.15rem;
+	font-weight: 700;
+	letter-spacing: 0;
+}
+
 .smops-main {
 	min-width: 0;
 	min-height: 100vh;
@@ -290,6 +310,10 @@ body {
 	object-fit: contain;
 }
 
+.auth-brand .brand-mark__name {
+	font-size: 1.35rem;
+}
+
 .auth-panel {
 	padding: clamp(1.25rem, 4vw, 2rem);
 	background: #fff;
@@ -348,6 +372,132 @@ body {
 .auth-panel .form-text,
 .auth-panel .text-muted {
 	color: #52606a !important;
+}
+
+.customer-page .page-header {
+	margin-bottom: 1.25rem;
+}
+
+.customer-page .customer-list,
+.customer-form-surface,
+.customer-details-surface {
+	background: #fff;
+	border: 1px solid $border-color;
+	border-radius: $border-radius;
+	box-shadow: $box-shadow-sm;
+}
+
+.customer-list {
+	overflow: hidden;
+}
+
+.customer-list table {
+	margin-bottom: 0;
+}
+
+.customer-list a {
+	color: $primary;
+	text-decoration: none;
+}
+
+.customer-list a:hover,
+.customer-list a:focus-visible {
+	text-decoration: underline;
+}
+
+.customer-form-surface,
+.customer-details-surface {
+	padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.customer-form-section + .customer-form-section {
+	margin-top: 1.75rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid $border-color;
+}
+
+.customer-section-heading {
+	margin-bottom: 1rem;
+	font-size: 1.1rem;
+}
+
+.customer-form-actions,
+.customer-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 1.5rem;
+}
+
+.customer-details-surface dl dt {
+	color: #45545f;
+	font-weight: 700;
+}
+
+@media (max-width: 767.98px) {
+	.customer-list {
+		border: 0;
+		overflow: visible;
+	}
+
+	.customer-list table,
+	.customer-list tbody,
+	.customer-list tr,
+	.customer-list td {
+		display: block;
+		width: 100%;
+	}
+
+	.customer-list thead {
+		display: none;
+	}
+
+	.customer-list tr {
+		margin-bottom: 1rem;
+		padding: 0.75rem;
+		border: 1px solid $border-color;
+		border-radius: $border-radius;
+		background: #fff;
+		box-shadow: $box-shadow-sm;
+	}
+
+	.customer-list td {
+		display: grid;
+		grid-template-columns: 7rem minmax(0, 1fr);
+		gap: 0.75rem;
+		align-items: center;
+		padding: 0.45rem 0;
+		border: 0;
+	}
+
+	.customer-list td::before {
+		content: attr(data-label);
+		color: #45545f;
+		font-size: 0.875rem;
+		font-weight: 700;
+	}
+
+	.customer-list td[data-label="Actions"] {
+		display: block;
+		padding-top: 0.75rem;
+		border-top: 1px solid $border-color;
+	}
+
+	.customer-list td[data-label="Actions"]::before {
+		display: block;
+		margin-bottom: 0.5rem;
+	}
+
+	.customer-list td[data-label="Actions"] .d-flex {
+		justify-content: flex-start !important;
+	}
+
+	.customer-actions,
+	.customer-form-actions,
+	.customer-actions .btn,
+	.customer-form-actions .btn {
+		width: 100%;
+	}
 }
 
 .hourly-invoice-items .item-row td {
